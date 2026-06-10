@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server"
-import { completeSupabaseSocialLogin } from "@/lib/commerce-server"
+import { completeFabricaSocialLogin } from "@/lib/commerce-server"
 
 export async function POST(request: Request) {
   try {
@@ -8,7 +8,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Missing social login access token." }, { status: 400 })
     }
 
-    const user = await completeSupabaseSocialLogin(accessToken)
+    const user = await completeFabricaSocialLogin(accessToken)
     return NextResponse.json({ user })
   } catch (error) {
     return NextResponse.json({ error: error instanceof Error ? error.message : "Unable to finish social login." }, { status: 401 })

@@ -25,12 +25,12 @@ export type CollectionInput = {
   sortOrder: number
 }
 
-function getSupabaseConfig() {
-  const url = process.env.SUPABASE_URL
-  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY
+function getFabricaConfig() {
+  const url = process.env.FABRICA_URL
+  const serviceRoleKey = process.env.FABRICA_SERVICE_ROLE_KEY
 
   if (!url || !serviceRoleKey) {
-    throw new Error("Supabase is not configured. Add SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY to Vercel.")
+    throw new Error("Fabrica is not configured. Add FABRICA_URL and FABRICA_SERVICE_ROLE_KEY to Vercel.")
   }
 
   return {
@@ -40,14 +40,14 @@ function getSupabaseConfig() {
 }
 
 export async function getCollections(): Promise<CollectionItem[]> {
-  const config = getSupabaseConfig()
+  const config = getFabricaConfig()
   const response = await fetch(`${config.url}/rest/v1/collections?select=*&order=sort_order.asc,name.asc`, {
-    headers: getSupabaseHeaders(config.serviceRoleKey),
+    headers: getFabricaHeaders(config.serviceRoleKey),
     cache: "no-store",
   })
 
   if (!response.ok) {
-    throw new Error(`Failed to load collections from Supabase: ${await response.text()}`)
+    throw new Error(`Failed to load collections from Fabrica: ${await response.text()}`)
   }
 
   const rows = (await response.json()) as CollectionRow[]
@@ -55,11 +55,11 @@ export async function getCollections(): Promise<CollectionItem[]> {
 }
 
 export async function upsertCollection(collection: CollectionInput) {
-  const config = getSupabaseConfig()
+  const config = getFabricaConfig()
   const response = await fetch(`${config.url}/rest/v1/collections`, {
     method: "POST",
     headers: {
-      ...getSupabaseHeaders(config.serviceRoleKey),
+      ...getFabricaHeaders(config.serviceRoleKey),
       "Content-Type": "application/json",
       Prefer: "resolution=merge-duplicates",
     },
@@ -80,10 +80,10 @@ export async function upsertCollection(collection: CollectionInput) {
 }
 
 export async function deleteCollection(id: string) {
-  const config = getSupabaseConfig()
+  const config = getFabricaConfig()
   const response = await fetch(`${config.url}/rest/v1/collections?id=eq.${encodeURIComponent(id)}`, {
     method: "DELETE",
-    headers: getSupabaseHeaders(config.serviceRoleKey),
+    headers: getFabricaHeaders(config.serviceRoleKey),
   })
 
   if (!response.ok) {
@@ -92,7 +92,7 @@ export async function deleteCollection(id: string) {
 }
 
 export async function uploadCollectionImage(file: File, collectionId: string) {
-  const config = getSupabaseConfig()
+  const config = getFabricaConfig()
   const extension = getFileExtension(file.name)
   const objectPath = `collections/${collectionId}-${Date.now()}${extension}`
   const response = await fetch(`${config.url}/storage/v1/object/pic/${objectPath}`, {
@@ -124,7 +124,7 @@ function parseCollectionRow(row: CollectionRow): CollectionItem {
   }
 }
 
-function getSupabaseHeaders(serviceRoleKey: string) {
+function getFabricaHeaders(serviceRoleKey: string) {
   return {
     apikey: serviceRoleKey,
     Authorization: `Bearer ${serviceRoleKey}`,
@@ -140,7 +140,7 @@ function getString(row: Record<string, unknown>, key: string) {
   const value = row[key]
 
   if (typeof value !== "string" || !value.trim()) {
-    throw new Error(`Supabase collections field "${key}" is required.`)
+    throw new Error(`Fabrica collections field "${key}" is required.`)
   }
 
   return value
@@ -150,7 +150,7 @@ function getNumber(row: Record<string, unknown>, key: string) {
   const value = row[key]
 
   if (typeof value !== "number" || !Number.isFinite(value)) {
-    throw new Error(`Supabase collections field "${key}" must be a number.`)
+    throw new Error(`Fabrica collections field "${key}" must be a number.`)
   }
 
   return value

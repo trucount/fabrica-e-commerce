@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server"
-import { getCommerceUserByEmail, supabaseAuthSignUp, upsertCommerceUser } from "@/lib/commerce-server"
+import { getCommerceUserByEmail, fabricaAuthSignUp, upsertCommerceUser } from "@/lib/commerce-server"
 
 export async function POST(request: Request) {
   try {
     const { firstName, lastName, email, phone, password, redirectTo } = await request.json()
     const generatedId = crypto.randomUUID()
-    const auth = await supabaseAuthSignUp({ id: generatedId, firstName, lastName, email, phone }, password, redirectTo)
+    const auth = await fabricaAuthSignUp({ id: generatedId, firstName, lastName, email, phone }, password, redirectTo)
     const existingUser = auth.id ? null : await getCommerceUserByEmail(email)
     const user = existingUser ?? await upsertCommerceUser({ id: auth.id ?? generatedId, firstName, lastName, email, phone })
 

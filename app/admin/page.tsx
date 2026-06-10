@@ -65,7 +65,7 @@ export default async function AdminPage({ searchParams }: AdminPageProps) {
         <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h1 className="font-serif text-4xl font-semibold tracking-tight">Admin</h1>
-            <p className="text-sm text-muted-foreground">Manage collection cards and Supabase products.</p>
+            <p className="text-sm text-muted-foreground">Manage collection cards and Fabrica products.</p>
             {saved ? <p className="mt-2 rounded-md bg-green-50 px-3 py-2 text-sm text-green-700">Change saved: {saved}.</p> : null}
             {error ? <p className="mt-2 rounded-md bg-destructive/10 px-3 py-2 text-sm text-destructive">{error}</p> : null}
           </div>
@@ -154,7 +154,7 @@ function CollectionsAdmin({ collections }: { collections: CollectionItem[] }) {
           <Field label="Image URL" className="lg:col-span-3">
             <Input name="image" placeholder="https://... or /image.jpg" />
           </Field>
-          <Field label="Or upload image to Supabase bucket pic" className="lg:col-span-3">
+          <Field label="Or upload image to Fabrica bucket pic" className="lg:col-span-3">
             <Input name="imageFile" type="file" accept="image/*" />
           </Field>
           <Field label="Description" className="lg:col-span-6">

@@ -54,12 +54,12 @@ type ProductRow = {
 export const PRODUCT_SECTIONS: ProductSection[] = ["general", "new_arrivals", "best_sellers"]
 export const FEATURED_PRODUCT_LIMIT = 4
 
-function getSupabaseConfig() {
-  const url = process.env.SUPABASE_URL
-  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY
+function getFabricaConfig() {
+  const url = process.env.FABRICA_URL
+  const serviceRoleKey = process.env.FABRICA_SERVICE_ROLE_KEY
 
   if (!url || !serviceRoleKey) {
-    throw new Error("Supabase is not configured. Add SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY to Vercel.")
+    throw new Error("Fabrica is not configured. Add FABRICA_URL and FABRICA_SERVICE_ROLE_KEY to Vercel.")
   }
 
   return {
@@ -69,7 +69,7 @@ function getSupabaseConfig() {
 }
 
 export async function getProducts(options: { section?: ProductSection; collection?: string; search?: string; includeInactive?: boolean; limit?: number } = {}) {
-  const config = getSupabaseConfig()
+  const config = getFabricaConfig()
   const params = new URLSearchParams()
   params.set("select", "*")
   params.set("order", "sort_order.asc,name.asc")
@@ -96,12 +96,12 @@ export async function getProducts(options: { section?: ProductSection; collectio
   }
 
   const response = await fetch(`${config.url}/rest/v1/products?${params.toString()}`, {
-    headers: getSupabaseHeaders(config.serviceRoleKey),
+    headers: getFabricaHeaders(config.serviceRoleKey),
     cache: "no-store",
   })
 
   if (!response.ok) {
-    throw new Error(`Failed to load products from Supabase: ${await response.text()}`)
+    throw new Error(`Failed to load products from Fabrica: ${await response.text()}`)
   }
 
   const rows = (await response.json()) as ProductRow[]
@@ -109,17 +109,17 @@ export async function getProducts(options: { section?: ProductSection; collectio
 }
 
 export async function getProduct(id: string) {
-  const config = getSupabaseConfig()
+  const config = getFabricaConfig()
   const response = await fetch(
     `${config.url}/rest/v1/products?id=eq.${encodeURIComponent(id)}&is_active=eq.true&select=*&limit=1`,
     {
-      headers: getSupabaseHeaders(config.serviceRoleKey),
+      headers: getFabricaHeaders(config.serviceRoleKey),
       cache: "no-store",
     },
   )
 
   if (!response.ok) {
-    throw new Error(`Failed to load product from Supabase: ${await response.text()}`)
+    throw new Error(`Failed to load product from Fabrica: ${await response.text()}`)
   }
 
   const rows = (await response.json()) as ProductRow[]
@@ -128,11 +128,11 @@ export async function getProduct(id: string) {
 
 
 export async function upsertProduct(product: ProductInput) {
-  const config = getSupabaseConfig()
+  const config = getFabricaConfig()
   const response = await fetch(`${config.url}/rest/v1/products`, {
     method: "POST",
     headers: {
-      ...getSupabaseHeaders(config.serviceRoleKey),
+      ...getFabricaHeaders(config.serviceRoleKey),
       "Content-Type": "application/json",
       Prefer: "resolution=merge-duplicates",
     },
@@ -160,10 +160,10 @@ export async function upsertProduct(product: ProductInput) {
 }
 
 export async function deleteProduct(id: string) {
-  const config = getSupabaseConfig()
+  const config = getFabricaConfig()
   const response = await fetch(`${config.url}/rest/v1/products?id=eq.${encodeURIComponent(id)}`, {
     method: "DELETE",
-    headers: getSupabaseHeaders(config.serviceRoleKey),
+    headers: getFabricaHeaders(config.serviceRoleKey),
   })
 
   if (!response.ok) {
@@ -172,7 +172,7 @@ export async function deleteProduct(id: string) {
 }
 
 export async function uploadProductImage(file: File, productId: string, slot: string) {
-  const config = getSupabaseConfig()
+  const config = getFabricaConfig()
   const extension = getFileExtension(file.name)
   const objectPath = `products/${productId}/${slot}-${Date.now()}${extension}`
   const response = await fetch(`${config.url}/storage/v1/object/pic/${objectPath}`, {
@@ -215,7 +215,7 @@ function parseProductRow(row: ProductRow): ProductDetailData {
   }
 }
 
-function getSupabaseHeaders(serviceRoleKey: string) {
+function getFabricaHeaders(serviceRoleKey: string) {
   return {
     apikey: serviceRoleKey,
     Authorization: `Bearer ${serviceRoleKey}`,
@@ -227,7 +227,7 @@ function getProductSection(value: string): ProductSection {
     return value as ProductSection
   }
 
-  throw new Error(`Supabase products field "section" is invalid.`)
+  throw new Error(`Fabrica products field "section" is invalid.`)
 }
 
 function getFileExtension(fileName: string) {
@@ -239,7 +239,7 @@ function getString(row: Record<string, unknown>, key: string) {
   const value = row[key]
 
   if (typeof value !== "string" || !value.trim()) {
-    throw new Error(`Supabase products field "${key}" is required.`)
+    throw new Error(`Fabrica products field "${key}" is required.`)
   }
 
   return value
@@ -249,7 +249,7 @@ function getNumber(row: Record<string, unknown>, key: string) {
   const value = row[key]
 
   if (typeof value !== "number" || !Number.isFinite(value)) {
-    throw new Error(`Supabase products field "${key}" must be a number.`)
+    throw new Error(`Fabrica products field "${key}" must be a number.`)
   }
 
   return value

@@ -56,7 +56,7 @@ function renderMessage(content: string) {
   })
 }
 
-export function SparrowChatbot() {
+export function FabricaChatbot() {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
   const [brandName, setBrandName] = useState("")
@@ -137,7 +137,7 @@ export function SparrowChatbot() {
             <Input value={input} onChange={(event) => setInput(event.target.value)} placeholder="Ask about policies or contact..." className="h-11" />
             <Button type="submit" size="icon" disabled={isLoading || !input.trim()} className="h-11 w-11"><Send className="h-4 w-4" /></Button>
           </form>
-          <div className="border-t px-4 py-2 text-center text-[11px] text-muted-foreground">Powered by Sparrow AI Solutions</div>
+          <div className="border-t px-4 py-2 text-center text-[11px] text-muted-foreground">Powered by Fabrica AI Solutions</div>
         </section>
       ) : (
         <Button onClick={() => setOpen(true)} size="icon" aria-label="Open assistant" className="h-14 w-14 rounded-full shadow-2xl"><Bot className="h-6 w-6" /></Button>

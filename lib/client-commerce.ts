@@ -37,7 +37,7 @@ export type Coupon = {
   active: boolean
 }
 
-export type ShippoFromAddress = {
+export type Fabrica_ShippoFromAddress = {
   name: string
   company: string
   street1: string
@@ -51,7 +51,7 @@ export type ShippoFromAddress = {
   isResidential: boolean
 }
 
-export type ShippoParcelDefaults = {
+export type Fabrica_ShippoParcelDefaults = {
   length: number
   width: number
   height: number
@@ -60,16 +60,16 @@ export type ShippoParcelDefaults = {
   massUnit: "lb" | "oz" | "g" | "kg"
 }
 
-export type ShippoLabelFileType = "PNG" | "PNG_2.3x7.5" | "PDF" | "PDF_2.3x7.5" | "PDF_4x6" | "PDF_4x8" | "PDF_A4" | "PDF_A5" | "PDF_A6" | "ZPLII"
+export type Fabrica_ShippoLabelFileType = "PNG" | "PNG_2.3x7.5" | "PDF" | "PDF_2.3x7.5" | "PDF_4x6" | "PDF_4x8" | "PDF_A4" | "PDF_A5" | "PDF_A6" | "ZPLII"
 
 export type OrderPolicies = {
   shippingAmount: number
   freeShippingThreshold: number
   taxRate: number
   automaticShippingEnabled: boolean
-  shippoFromAddress: ShippoFromAddress
-  shippoParcelDefaults: ShippoParcelDefaults
-  shippoLabelFileType: ShippoLabelFileType
+  fabrica_shippoFromAddress: Fabrica_ShippoFromAddress
+  fabrica_shippoParcelDefaults: Fabrica_ShippoParcelDefaults
+  fabrica_shippoLabelFileType: Fabrica_ShippoLabelFileType
   coupons: Coupon[]
 }
 
@@ -124,7 +124,7 @@ export const emptyPolicies: OrderPolicies = {
   freeShippingThreshold: 0,
   taxRate: 0,
   automaticShippingEnabled: false,
-  shippoFromAddress: {
+  fabrica_shippoFromAddress: {
     name: "",
     company: "",
     street1: "",
@@ -137,7 +137,7 @@ export const emptyPolicies: OrderPolicies = {
     email: "",
     isResidential: false,
   },
-  shippoParcelDefaults: {
+  fabrica_shippoParcelDefaults: {
     length: 10,
     width: 10,
     height: 4,
@@ -145,7 +145,7 @@ export const emptyPolicies: OrderPolicies = {
     distanceUnit: "in",
     massUnit: "lb",
   },
-  shippoLabelFileType: "PDF_4x6",
+  fabrica_shippoLabelFileType: "PDF_4x6",
   coupons: [],
 }
 
@@ -255,13 +255,13 @@ export async function persistAddresses(userId: string, addresses: SavedAddress[]
   return commerceFetch<SavedAddress[]>("/api/commerce/addresses", { method: "PUT", body: JSON.stringify({ userId, userEmail, addresses }) })
 }
 
-export async function signupWithSupabase(input: Omit<CommerceUser, "id"> & { password: string; redirectTo?: string }) {
+export async function signupWithFabrica(input: Omit<CommerceUser, "id"> & { password: string; redirectTo?: string }) {
   const response = await commerceFetch<{ user: CommerceUser; emailVerified: boolean; pendingVerification: boolean }>("/api/commerce/auth/signup", { method: "POST", body: JSON.stringify(input) })
   if (response.emailVerified) saveCurrentUser(response.user)
   return response
 }
 
-export async function loginWithSupabase(email: string, password: string) {
+export async function loginWithFabrica(email: string, password: string) {
   const response = await commerceFetch<{ user: CommerceUser }>("/api/commerce/auth/login", { method: "POST", body: JSON.stringify({ email, password }) })
   saveCurrentUser(response.user)
   return response.user

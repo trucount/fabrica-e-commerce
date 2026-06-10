@@ -1,4 +1,4 @@
--- Run this in the Supabase SQL editor to add editable site, Home, Shop, Collections, and info-page content.
+-- Run this in the Fabrica SQL editor to add editable site, Home, Shop, Collections, and info-page content.
 -- It is safe to run more than once; existing rows are updated with these seed values.
 create table if not exists public.site_content (
   id text primary key,

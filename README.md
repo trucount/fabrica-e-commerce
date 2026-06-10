@@ -1,19 +1,19 @@
 # E-commerce site
 ## Environment variables
 
-Add these variables in Vercel (or your local `.env.local`) for the SPARROW chatbot, Supabase commerce features, and Umami analytics.
+Add these variables in Vercel (or your local `.env.local`) for the FABRICA chatbot, Fabrica commerce features, and Umami analytics.
 
-### Required for Supabase commerce and invites
+### Required for Fabrica commerce and invites
 
 ```env
-SUPABASE_URL=your-supabase-project-url
-SUPABASE_SERVICE_ROLE_KEY=your-supabase-service-role-key
-SUPABASE_ANON_KEY=your-supabase-anon-key
+FABRICA_URL=your-fabrica-project-url
+FABRICA_SERVICE_ROLE_KEY=your-fabrica-service-role-key
+FABRICA_ANON_KEY=your-fabrica-anon-key
 ```
 
-`SUPABASE_SERVICE_ROLE_KEY` is used only on the server for editable content, orders, users, and Supabase invite emails. `SUPABASE_ANON_KEY` is used for customer auth flows.
+`FABRICA_SERVICE_ROLE_KEY` is used only on the server for editable content, orders, users, and Fabrica invite emails. `FABRICA_ANON_KEY` is used for customer auth flows.
 
-### Required for SPARROW chatbot
+### Required for FABRICA chatbot
 
 ```env
 OPENROUTER_API_KEY=your-openrouter-api-key
@@ -45,12 +45,12 @@ NEXT_PUBLIC_UMAMI_SHARE_URL=https://cloud.umami.is/share/your-share-token/your-s
 
 This is optional. If provided, Admin > Analytics embeds your shared Umami dashboard in addition to the API-powered graphs.
 
-### Required for automatic Shippo shipping
+### Required for automatic Fabrica_Shippo shipping
 
-Run the updated `supabase/all-commerce.sql` once so the Shippo policy columns exist, then add your Shippo server-side API key:
+Run the updated `fabrica/all-commerce.sql` once so the Fabrica_Shippo policy columns exist, then add your Fabrica_Shippo server-side API key:
 
 ```env
-SHIPPO_API_KEY=your-shippo-api-token
+FABRICA_SHIPPO_API_KEY=your-fabrica_shippo-api-token
 ```
 
-After that, configure the sender address, parcel defaults, and label format in **Admin > Policies > Shippo Settings**. If Shippo cannot return carrier rates for a typed checkout address, checkout falls back to the policy **Shipping amount per order** as a store-arranged delivery option so customers can still complete online payment while automatic shipping is enabled. You can use a `shippo_test_...` key for Shippo test mode; Shippo test labels are sample labels and are not valid for mailing.
+After that, configure the sender address, parcel defaults, and label format in **Admin > Policies > Fabrica_Shippo Settings**. If Fabrica_Shippo cannot return carrier rates for a typed checkout address, checkout falls back to the policy **Shipping amount per order** as a store-arranged delivery option so customers can still complete online payment while automatic shipping is enabled. You can use a `fabrica_shippo_test_...` key for Fabrica_Shippo test mode; Fabrica_Shippo test labels are sample labels and are not valid for mailing.

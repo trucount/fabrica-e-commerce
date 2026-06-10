@@ -92,7 +92,7 @@ export function AdminUsersPanel() {
       setUsers((current) => [invited, ...current.filter((user) => user.email !== invited.email)])
       setSelectedEmail(invited.email)
       setInvite({ firstName: "", lastName: "", email: "", phone: "" })
-      toast({ title: "Invite sent", description: `Supabase invite email sent to ${invited.email}.` })
+      toast({ title: "Invite sent", description: `Fabrica invite email sent to ${invited.email}.` })
     } catch (inviteError) {
       toast({ title: "Invite failed", description: inviteError instanceof Error ? inviteError.message : "Unable to send invite.", variant: "destructive" })
     } finally {

@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { loginWithSupabase, requestPasswordReset } from "@/lib/client-commerce"
+import { loginWithFabrica, requestPasswordReset } from "@/lib/client-commerce"
 import { useToast } from "@/hooks/use-toast"
 
 function LoginContent() {
@@ -27,7 +27,7 @@ function LoginContent() {
     event.preventDefault()
     setIsLoading(true)
     try {
-      await loginWithSupabase(email, password)
+      await loginWithFabrica(email, password)
       window.dispatchEvent(new Event("commerce-auth-changed"))
       router.push(next)
     } catch (error) {
@@ -45,7 +45,7 @@ function LoginContent() {
     setIsResetting(true)
     try {
       await requestPasswordReset(email, `${window.location.origin}/login`)
-      toast({ title: "Reset email sent", description: "Check your inbox for the Supabase password reset link." })
+      toast({ title: "Reset email sent", description: "Check your inbox for the Fabrica password reset link." })
     } catch (error) {
       toast({ title: "Reset failed", description: error instanceof Error ? error.message : "Please try again.", variant: "destructive" })
     } finally {
@@ -91,7 +91,7 @@ function LoginContent() {
           </Button>
         </form>
         <footer className="mt-12 text-center">
-          <p className="text-xs tracking-widest text-muted-foreground uppercase">Powered by Sparrow AI Solutions</p>
+          <p className="text-xs tracking-widest text-muted-foreground uppercase">Powered by Fabrica AI Solutions</p>
         </footer>
       </main>
     </div>

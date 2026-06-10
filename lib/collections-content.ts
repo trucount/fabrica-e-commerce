@@ -7,12 +7,12 @@ export type CollectionsContent = {
 
 const COLLECTIONS_CONTENT_ID = "collections"
 
-function getSupabaseConfig() {
-  const url = process.env.SUPABASE_URL
-  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY
+function getFabricaConfig() {
+  const url = process.env.FABRICA_URL
+  const serviceRoleKey = process.env.FABRICA_SERVICE_ROLE_KEY
 
   if (!url || !serviceRoleKey) {
-    throw new Error("Supabase is not configured. Add SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY to Vercel.")
+    throw new Error("Fabrica is not configured. Add FABRICA_URL and FABRICA_SERVICE_ROLE_KEY to Vercel.")
   }
 
   return {
@@ -22,7 +22,7 @@ function getSupabaseConfig() {
 }
 
 export async function getCollectionsContent(): Promise<CollectionsContent> {
-  const config = getSupabaseConfig()
+  const config = getFabricaConfig()
   const response = await fetch(
     `${config.url}/rest/v1/site_content?id=eq.${COLLECTIONS_CONTENT_ID}&select=content&limit=1`,
     {
@@ -35,20 +35,20 @@ export async function getCollectionsContent(): Promise<CollectionsContent> {
   )
 
   if (!response.ok) {
-    throw new Error(`Failed to load collections content from Supabase: ${await response.text()}`)
+    throw new Error(`Failed to load collections content from Fabrica: ${await response.text()}`)
   }
 
   const rows = (await response.json()) as Array<{ content: unknown }>
 
   if (!rows[0]) {
-    throw new Error('Collections content row was not found in Supabase. Run supabase/page-content.sql to seed id "collections".')
+    throw new Error('Collections content row was not found in Fabrica. Run fabrica/page-content.sql to seed id "collections".')
   }
 
   return parseCollectionsContent(rows[0].content)
 }
 
 export async function saveCollectionsContent(content: CollectionsContent) {
-  const config = getSupabaseConfig()
+  const config = getFabricaConfig()
   const response = await fetch(`${config.url}/rest/v1/site_content`, {
     method: "POST",
     headers: {
@@ -71,7 +71,7 @@ export async function saveCollectionsContent(content: CollectionsContent) {
 
 function parseCollectionsContent(content: unknown): CollectionsContent {
   if (!isRecord(content)) {
-    throw new Error("Supabase collections content is missing or invalid.")
+    throw new Error("Fabrica collections content is missing or invalid.")
   }
 
   const parsedContent = {
@@ -88,7 +88,7 @@ function getString(content: Record<string, unknown>, key: string) {
   const value = content[key]
 
   if (typeof value !== "string" || !value.trim()) {
-    throw new Error(`Supabase collections content field "${key}" is required.`)
+    throw new Error(`Fabrica collections content field "${key}" is required.`)
   }
 
   return value

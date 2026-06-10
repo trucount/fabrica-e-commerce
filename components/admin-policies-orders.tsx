@@ -50,7 +50,7 @@ export function AdminPoliciesPanel() {
         setPolicies(nextPolicies)
         setPoliciesError("")
       })
-      .catch((error) => setPoliciesError(error instanceof Error ? error.message : "Supabase policies could not be loaded."))
+      .catch((error) => setPoliciesError(error instanceof Error ? error.message : "Fabrica policies could not be loaded."))
   }, [])
 
   const save = async (nextPolicies = policies) => {
@@ -59,9 +59,9 @@ export function AdminPoliciesPanel() {
       const saved = await persistPolicies(nextPolicies)
       setPolicies(saved)
       setPoliciesError("")
-      toast({ title: "Policies saved", description: "Shipping, tax, and coupons were saved to Supabase." })
+      toast({ title: "Policies saved", description: "Shipping, tax, and coupons were saved to Fabrica." })
     } catch (error) {
-      const message = error instanceof Error ? error.message : "Supabase save failed."
+      const message = error instanceof Error ? error.message : "Fabrica save failed."
       setPoliciesError(message)
       toast({ title: "Policy save failed", description: message, variant: "destructive" })
     } finally {
@@ -69,12 +69,12 @@ export function AdminPoliciesPanel() {
     }
   }
 
-  const updateShippoFromAddress = (field: keyof OrderPolicies["shippoFromAddress"], value: string | boolean) => {
-    setPolicies({ ...policies, shippoFromAddress: { ...policies.shippoFromAddress, [field]: value } })
+  const updateFabrica_ShippoFromAddress = (field: keyof OrderPolicies["fabrica_shippoFromAddress"], value: string | boolean) => {
+    setPolicies({ ...policies, fabrica_shippoFromAddress: { ...policies.fabrica_shippoFromAddress, [field]: value } })
   }
 
-  const updateShippoParcelDefaults = (field: keyof OrderPolicies["shippoParcelDefaults"], value: string | number) => {
-    setPolicies({ ...policies, shippoParcelDefaults: { ...policies.shippoParcelDefaults, [field]: value } })
+  const updateFabrica_ShippoParcelDefaults = (field: keyof OrderPolicies["fabrica_shippoParcelDefaults"], value: string | number) => {
+    setPolicies({ ...policies, fabrica_shippoParcelDefaults: { ...policies.fabrica_shippoParcelDefaults, [field]: value } })
   }
 
   const addCoupon = () => {
@@ -100,7 +100,7 @@ export function AdminPoliciesPanel() {
       <section className="rounded-lg border p-4 sm:p-6">
         <div className="mb-4">
           <h2 className="font-serif text-2xl font-semibold">Order Summary Policies</h2>
-          <p className="text-sm text-muted-foreground">Manage shipping, tax, Shippo automatic shipping, and coupons used by cart and checkout.</p>
+          <p className="text-sm text-muted-foreground">Manage shipping, tax, Fabrica_Shippo automatic shipping, and coupons used by cart and checkout.</p>
         </div>
         <div className="grid gap-4 md:grid-cols-4">
           <div className="space-y-2">
@@ -110,7 +110,7 @@ export function AdminPoliciesPanel() {
           <div className="space-y-2">
             <Label>Free shipping threshold</Label>
             <Input type="number" min="0" value={policies.freeShippingThreshold} disabled={policies.automaticShippingEnabled} onChange={(event) => setPolicies({ ...policies, freeShippingThreshold: Number(event.target.value) })} />
-            {policies.automaticShippingEnabled ? <p className="text-xs text-muted-foreground">Disabled while Shippo automatic shipping is enabled.</p> : null}
+            {policies.automaticShippingEnabled ? <p className="text-xs text-muted-foreground">Disabled while Fabrica_Shippo automatic shipping is enabled.</p> : null}
           </div>
           <div className="space-y-2">
             <Label>Tax rate (%)</Label>
@@ -118,7 +118,7 @@ export function AdminPoliciesPanel() {
           </div>
           <label className="flex items-center gap-3 rounded-md border p-3 text-sm">
             <input type="checkbox" checked={policies.automaticShippingEnabled} onChange={(event) => setPolicies({ ...policies, automaticShippingEnabled: event.target.checked })} />
-            <span><span className="font-medium">Enable automatic shipping</span><span className="block text-xs text-muted-foreground">Uses Shippo rates, hides COD, and buys the selected label after online payment.</span></span>
+            <span><span className="font-medium">Enable automatic shipping</span><span className="block text-xs text-muted-foreground">Uses Fabrica_Shippo rates, hides COD, and buys the selected label after online payment.</span></span>
           </label>
         </div>
         {policiesError ? <p className="mt-4 text-sm text-destructive">{policiesError}</p> : null}
@@ -131,34 +131,34 @@ export function AdminPoliciesPanel() {
 
       <section className="rounded-lg border p-4 sm:p-6">
         <div className="mb-4">
-          <h2 className="font-serif text-2xl font-semibold">Shippo Settings</h2>
+          <h2 className="font-serif text-2xl font-semibold">Fabrica_Shippo Settings</h2>
           <p className="text-sm text-muted-foreground">Set the sender address, default parcel, and label format used for automatic shipping rates and labels.</p>
         </div>
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          <div className="space-y-2"><Label>Sender name</Label><Input value={policies.shippoFromAddress.name} onChange={(event) => updateShippoFromAddress("name", event.target.value)} /></div>
-          <div className="space-y-2"><Label>Company (optional)</Label><Input value={policies.shippoFromAddress.company} onChange={(event) => updateShippoFromAddress("company", event.target.value)} /></div>
-          <div className="space-y-2"><Label>Sender email</Label><Input type="email" value={policies.shippoFromAddress.email} onChange={(event) => updateShippoFromAddress("email", event.target.value)} /></div>
-          <div className="space-y-2"><Label>Phone</Label><Input value={policies.shippoFromAddress.phone} onChange={(event) => updateShippoFromAddress("phone", event.target.value)} /></div>
-          <div className="space-y-2"><Label>Street address</Label><Input value={policies.shippoFromAddress.street1} onChange={(event) => updateShippoFromAddress("street1", event.target.value)} /></div>
-          <div className="space-y-2"><Label>Street address 2</Label><Input value={policies.shippoFromAddress.street2} onChange={(event) => updateShippoFromAddress("street2", event.target.value)} /></div>
-          <div className="space-y-2"><Label>City</Label><Input value={policies.shippoFromAddress.city} onChange={(event) => updateShippoFromAddress("city", event.target.value)} /></div>
-          <div className="space-y-2"><Label>State / Province</Label><Input value={policies.shippoFromAddress.state} onChange={(event) => updateShippoFromAddress("state", event.target.value)} /></div>
-          <div className="space-y-2"><Label>ZIP / Postal code</Label><Input value={policies.shippoFromAddress.zip} onChange={(event) => updateShippoFromAddress("zip", event.target.value)} /></div>
-          <div className="space-y-2"><Label>Country ISO2</Label><Input value={policies.shippoFromAddress.country} onChange={(event) => updateShippoFromAddress("country", event.target.value.toUpperCase())} /></div>
-          <label className="flex items-center gap-3 rounded-md border p-3 text-sm"><input type="checkbox" checked={policies.shippoFromAddress.isResidential} onChange={(event) => updateShippoFromAddress("isResidential", event.target.checked)} /><span>Sender address is residential</span></label>
-          <div className="space-y-2"><Label>Label format</Label><Select value={policies.shippoLabelFileType} onValueChange={(value: OrderPolicies["shippoLabelFileType"]) => setPolicies({ ...policies, shippoLabelFileType: value })}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent>{labelFileTypes.map((type) => <SelectItem key={type} value={type}>{type}</SelectItem>)}</SelectContent></Select></div>
+          <div className="space-y-2"><Label>Sender name</Label><Input value={policies.fabrica_shippoFromAddress.name} onChange={(event) => updateFabrica_ShippoFromAddress("name", event.target.value)} /></div>
+          <div className="space-y-2"><Label>Company (optional)</Label><Input value={policies.fabrica_shippoFromAddress.company} onChange={(event) => updateFabrica_ShippoFromAddress("company", event.target.value)} /></div>
+          <div className="space-y-2"><Label>Sender email</Label><Input type="email" value={policies.fabrica_shippoFromAddress.email} onChange={(event) => updateFabrica_ShippoFromAddress("email", event.target.value)} /></div>
+          <div className="space-y-2"><Label>Phone</Label><Input value={policies.fabrica_shippoFromAddress.phone} onChange={(event) => updateFabrica_ShippoFromAddress("phone", event.target.value)} /></div>
+          <div className="space-y-2"><Label>Street address</Label><Input value={policies.fabrica_shippoFromAddress.street1} onChange={(event) => updateFabrica_ShippoFromAddress("street1", event.target.value)} /></div>
+          <div className="space-y-2"><Label>Street address 2</Label><Input value={policies.fabrica_shippoFromAddress.street2} onChange={(event) => updateFabrica_ShippoFromAddress("street2", event.target.value)} /></div>
+          <div className="space-y-2"><Label>City</Label><Input value={policies.fabrica_shippoFromAddress.city} onChange={(event) => updateFabrica_ShippoFromAddress("city", event.target.value)} /></div>
+          <div className="space-y-2"><Label>State / Province</Label><Input value={policies.fabrica_shippoFromAddress.state} onChange={(event) => updateFabrica_ShippoFromAddress("state", event.target.value)} /></div>
+          <div className="space-y-2"><Label>ZIP / Postal code</Label><Input value={policies.fabrica_shippoFromAddress.zip} onChange={(event) => updateFabrica_ShippoFromAddress("zip", event.target.value)} /></div>
+          <div className="space-y-2"><Label>Country ISO2</Label><Input value={policies.fabrica_shippoFromAddress.country} onChange={(event) => updateFabrica_ShippoFromAddress("country", event.target.value.toUpperCase())} /></div>
+          <label className="flex items-center gap-3 rounded-md border p-3 text-sm"><input type="checkbox" checked={policies.fabrica_shippoFromAddress.isResidential} onChange={(event) => updateFabrica_ShippoFromAddress("isResidential", event.target.checked)} /><span>Sender address is residential</span></label>
+          <div className="space-y-2"><Label>Label format</Label><Select value={policies.fabrica_shippoLabelFileType} onValueChange={(value: OrderPolicies["fabrica_shippoLabelFileType"]) => setPolicies({ ...policies, fabrica_shippoLabelFileType: value })}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent>{labelFileTypes.map((type) => <SelectItem key={type} value={type}>{type}</SelectItem>)}</SelectContent></Select></div>
         </div>
         <div className="mt-6 grid gap-4 md:grid-cols-3 lg:grid-cols-6">
-          <div className="space-y-2"><Label>Length</Label><Input type="number" min="0.1" step="0.1" value={policies.shippoParcelDefaults.length} onChange={(event) => updateShippoParcelDefaults("length", Number(event.target.value))} /></div>
-          <div className="space-y-2"><Label>Width</Label><Input type="number" min="0.1" step="0.1" value={policies.shippoParcelDefaults.width} onChange={(event) => updateShippoParcelDefaults("width", Number(event.target.value))} /></div>
-          <div className="space-y-2"><Label>Height</Label><Input type="number" min="0.1" step="0.1" value={policies.shippoParcelDefaults.height} onChange={(event) => updateShippoParcelDefaults("height", Number(event.target.value))} /></div>
-          <div className="space-y-2"><Label>Weight per item</Label><Input type="number" min="0.1" step="0.1" value={policies.shippoParcelDefaults.weight} onChange={(event) => updateShippoParcelDefaults("weight", Number(event.target.value))} /></div>
-          <div className="space-y-2"><Label>Distance unit</Label><Select value={policies.shippoParcelDefaults.distanceUnit} onValueChange={(value: OrderPolicies["shippoParcelDefaults"]["distanceUnit"]) => updateShippoParcelDefaults("distanceUnit", value)}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent>{distanceUnits.map((unit) => <SelectItem key={unit} value={unit}>{unit}</SelectItem>)}</SelectContent></Select></div>
-          <div className="space-y-2"><Label>Mass unit</Label><Select value={policies.shippoParcelDefaults.massUnit} onValueChange={(value: OrderPolicies["shippoParcelDefaults"]["massUnit"]) => updateShippoParcelDefaults("massUnit", value)}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent>{massUnits.map((unit) => <SelectItem key={unit} value={unit}>{unit}</SelectItem>)}</SelectContent></Select></div>
+          <div className="space-y-2"><Label>Length</Label><Input type="number" min="0.1" step="0.1" value={policies.fabrica_shippoParcelDefaults.length} onChange={(event) => updateFabrica_ShippoParcelDefaults("length", Number(event.target.value))} /></div>
+          <div className="space-y-2"><Label>Width</Label><Input type="number" min="0.1" step="0.1" value={policies.fabrica_shippoParcelDefaults.width} onChange={(event) => updateFabrica_ShippoParcelDefaults("width", Number(event.target.value))} /></div>
+          <div className="space-y-2"><Label>Height</Label><Input type="number" min="0.1" step="0.1" value={policies.fabrica_shippoParcelDefaults.height} onChange={(event) => updateFabrica_ShippoParcelDefaults("height", Number(event.target.value))} /></div>
+          <div className="space-y-2"><Label>Weight per item</Label><Input type="number" min="0.1" step="0.1" value={policies.fabrica_shippoParcelDefaults.weight} onChange={(event) => updateFabrica_ShippoParcelDefaults("weight", Number(event.target.value))} /></div>
+          <div className="space-y-2"><Label>Distance unit</Label><Select value={policies.fabrica_shippoParcelDefaults.distanceUnit} onValueChange={(value: OrderPolicies["fabrica_shippoParcelDefaults"]["distanceUnit"]) => updateFabrica_ShippoParcelDefaults("distanceUnit", value)}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent>{distanceUnits.map((unit) => <SelectItem key={unit} value={unit}>{unit}</SelectItem>)}</SelectContent></Select></div>
+          <div className="space-y-2"><Label>Mass unit</Label><Select value={policies.fabrica_shippoParcelDefaults.massUnit} onValueChange={(value: OrderPolicies["fabrica_shippoParcelDefaults"]["massUnit"]) => updateFabrica_ShippoParcelDefaults("massUnit", value)}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent>{massUnits.map((unit) => <SelectItem key={unit} value={unit}>{unit}</SelectItem>)}</SelectContent></Select></div>
         </div>
         <Button className="mt-4" onClick={() => void save()} disabled={isSavingPolicies}>
           <Save className="mr-2 h-4 w-4" />
-          {isSavingPolicies ? "Saving..." : "Save Shippo Settings"}
+          {isSavingPolicies ? "Saving..." : "Save Fabrica_Shippo Settings"}
         </Button>
       </section>
 
@@ -238,7 +238,7 @@ export function AdminOrdersPanel() {
         setOrders(nextOrders)
         setOrdersError("")
       })
-      .catch((error) => setOrdersError(error instanceof Error ? error.message : "Supabase orders could not be loaded."))
+      .catch((error) => setOrdersError(error instanceof Error ? error.message : "Fabrica orders could not be loaded."))
   }, [])
 
   const filteredOrders = orders.filter((order) => {
@@ -267,7 +267,7 @@ export function AdminOrdersPanel() {
       toast({ title: "Order status updated", description: `Order ${id} is now ${status.replace("_", " ")}.` })
     } catch (error) {
       setOrders(previousOrders)
-      toast({ title: "Order status update failed", description: error instanceof Error ? error.message : "Supabase status update failed.", variant: "destructive" })
+      toast({ title: "Order status update failed", description: error instanceof Error ? error.message : "Fabrica status update failed.", variant: "destructive" })
     }
   }
 

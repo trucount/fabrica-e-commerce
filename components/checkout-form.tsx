@@ -223,7 +223,7 @@ export function CheckoutForm({ policies, totals, onShippingRateChange }: { polic
     }
 
     if (policies.automaticShippingEnabled && !totals.shippingOption) {
-      toast({ title: "Select a delivery option", description: ratesError || "Enter your full address and choose a Shippo delivery option.", variant: "destructive" })
+      toast({ title: "Select a delivery option", description: ratesError || "Enter your full address and choose a Fabrica_Shippo delivery option.", variant: "destructive" })
       return
     }
 
@@ -296,7 +296,7 @@ export function CheckoutForm({ policies, totals, onShippingRateChange }: { polic
       {policies.automaticShippingEnabled ? (
         <div>
           <h2 className="font-serif text-xl sm:text-2xl font-semibold mb-3 sm:mb-4">Delivery Options</h2>
-          {!hasCompleteShippingAddress ? <p className="text-sm text-muted-foreground">Enter your full shipping address to see live Shippo delivery options.</p> : null}
+          {!hasCompleteShippingAddress ? <p className="text-sm text-muted-foreground">Enter your full shipping address to see live Fabrica_Shippo delivery options.</p> : null}
           {isLoadingRates && !shippingRates.length ? <p className="text-sm text-muted-foreground">Loading delivery options...</p> : null}
           {ratesError ? <p className="text-sm text-destructive">{ratesError}</p> : null}
           <div className="grid gap-3">
@@ -319,7 +319,7 @@ export function CheckoutForm({ policies, totals, onShippingRateChange }: { polic
           {!policies.automaticShippingEnabled ? <label className="flex items-center gap-3 rounded-md border p-4"><input type="radio" checked={paymentMethod === "cod"} onChange={() => setPaymentMethod("cod")} /> Cash on Delivery</label> : null}
           <label className="flex items-center gap-3 rounded-md border p-4"><input type="radio" checked={paymentMethod === "razorpay"} onChange={() => setPaymentMethod("razorpay")} /> Online via Razorpay</label>
         </div>
-        <p className="mt-2 text-xs text-muted-foreground">{policies.automaticShippingEnabled ? "COD is unavailable while automatic Shippo shipping is enabled." : "Online payment is securely created and verified by the checkout server."}</p>
+        <p className="mt-2 text-xs text-muted-foreground">{policies.automaticShippingEnabled ? "COD is unavailable while automatic Fabrica_Shippo shipping is enabled." : "Online payment is securely created and verified by the checkout server."}</p>
       </div>
 
       <div className="border-t border-border pt-4 sm:pt-6">

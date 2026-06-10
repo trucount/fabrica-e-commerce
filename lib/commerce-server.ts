@@ -1,17 +1,17 @@
 import type { CartItem } from "@/components/cart-provider"
-import { emptyPolicies, type CommerceUser, type Coupon, type CustomerOrder, type OrderPolicies, type OrderStatus, type SavedAddress, type ShippingLabel, type ShippingRateOption, type ShippoLabelFileType } from "@/lib/client-commerce"
+import { emptyPolicies, type CommerceUser, type Coupon, type CustomerOrder, type OrderPolicies, type OrderStatus, type SavedAddress, type ShippingLabel, type ShippingRateOption, type Fabrica_ShippoLabelFileType } from "@/lib/client-commerce"
 
-export type SupabaseSocialProvider = "clerk" | "google" | "github"
+export type FabricaSocialProvider = "clerk" | "google" | "github"
 
-type SupabaseAuthIdentity = {
+type FabricaAuthIdentity = {
   identity_data?: Record<string, unknown> | null
 }
 
-type SupabaseAuthUser = {
+type FabricaAuthUser = {
   id?: string
   email?: string
   user_metadata?: Record<string, unknown> | null
-  identities?: SupabaseAuthIdentity[] | null
+  identities?: FabricaAuthIdentity[] | null
 }
 
 function firstString(...values: unknown[]) {
@@ -22,13 +22,13 @@ function firstString(...values: unknown[]) {
   return ""
 }
 
-function getSupabaseConfig() {
-  const url = process.env.SUPABASE_URL
-  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY
-  const anonKey = process.env.SUPABASE_ANON_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+function getFabricaConfig() {
+  const url = process.env.FABRICA_URL
+  const serviceRoleKey = process.env.FABRICA_SERVICE_ROLE_KEY
+  const anonKey = process.env.FABRICA_ANON_KEY ?? process.env.NEXT_PUBLIC_FABRICA_ANON_KEY
 
   if (!url || !serviceRoleKey) {
-    throw new Error("Supabase is not configured. Add SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY to Vercel.")
+    throw new Error("Fabrica is not configured. Add FABRICA_URL and FABRICA_SERVICE_ROLE_KEY to Vercel.")
   }
 
   return { url: url.replace(/\/$/, ""), serviceRoleKey, anonKey }
@@ -62,9 +62,9 @@ function requireBoolean(value: unknown, fallback = false): boolean {
   return fallback
 }
 
-function validShippoLabelFileType(value: unknown): ShippoLabelFileType {
-  const allowed: ShippoLabelFileType[] = ["PNG", "PNG_2.3x7.5", "PDF", "PDF_2.3x7.5", "PDF_4x6", "PDF_4x8", "PDF_A4", "PDF_A5", "PDF_A6", "ZPLII"]
-  return allowed.includes(value as ShippoLabelFileType) ? value as ShippoLabelFileType : emptyPolicies.shippoLabelFileType
+function validFabrica_ShippoLabelFileType(value: unknown): Fabrica_ShippoLabelFileType {
+  const allowed: Fabrica_ShippoLabelFileType[] = ["PNG", "PNG_2.3x7.5", "PDF", "PDF_2.3x7.5", "PDF_4x6", "PDF_4x8", "PDF_A4", "PDF_A5", "PDF_A6", "ZPLII"]
+  return allowed.includes(value as Fabrica_ShippoLabelFileType) ? value as Fabrica_ShippoLabelFileType : emptyPolicies.fabrica_shippoLabelFileType
 }
 
 
@@ -179,9 +179,9 @@ function mapOrder(row: Record<string, unknown>): CustomerOrder {
 }
 
 
-function getShippoToken() {
-  const token = process.env.SHIPPO_API_KEY ?? process.env.SHIPPO_TOKEN
-  if (!token) throw new Error("Shippo is not configured. Add SHIPPO_API_KEY to your environment.")
+function getFabrica_ShippoToken() {
+  const token = process.env.FABRICA_SHIPPO_API_KEY ?? process.env.FABRICA_SHIPPO_TOKEN
+  if (!token) throw new Error("Fabrica_Shippo is not configured. Add FABRICA_SHIPPO_API_KEY to your environment.")
   return token
 }
 
@@ -191,8 +191,8 @@ function countryCode(country: string) {
   return countries[normalized] ?? country.trim().toUpperCase()
 }
 
-function shippoFromAddress(policies: OrderPolicies) {
-  const from = policies.shippoFromAddress
+function fabrica_shippoFromAddress(policies: OrderPolicies) {
+  const from = policies.fabrica_shippoFromAddress
   const missing = [
     ["sender name", from.name],
     ["sender street", from.street1],
@@ -207,7 +207,7 @@ function shippoFromAddress(policies: OrderPolicies) {
     .map(([label]) => label)
 
   if (missing.length) {
-    throw new Error(`Shippo sender address is incomplete. Update Admin > Policies with ${missing.join(", ")}.`)
+    throw new Error(`Fabrica_Shippo sender address is incomplete. Update Admin > Policies with ${missing.join(", ")}.`)
   }
 
   return {
@@ -225,7 +225,7 @@ function shippoFromAddress(policies: OrderPolicies) {
   }
 }
 
-function addressToShippo(address: SavedAddress, email?: string) {
+function addressToFabrica_Shippo(address: SavedAddress, email?: string) {
   return {
     name: `${address.firstName} ${address.lastName}`.trim(),
     street1: address.address,
@@ -240,7 +240,7 @@ function addressToShippo(address: SavedAddress, email?: string) {
 }
 
 function defaultParcel(policies: OrderPolicies, items: CartItem[]) {
-  const parcel = policies.shippoParcelDefaults
+  const parcel = policies.fabrica_shippoParcelDefaults
   const quantity = Math.max(1, items.reduce((sum, item) => sum + item.quantity, 0))
 
   return {
@@ -253,11 +253,11 @@ function defaultParcel(policies: OrderPolicies, items: CartItem[]) {
   }
 }
 
-async function shippoFetch<T>(path: string, init: RequestInit) {
-  const response = await fetch(`https://api.goshippo.com/${path.replace(/^\//, "")}`, {
+async function fabrica_shippoFetch<T>(path: string, init: RequestInit) {
+  const response = await fetch(`https://api.gofabrica_shippo.com/${path.replace(/^\//, "")}`, {
     ...init,
     headers: {
-      Authorization: `ShippoToken ${getShippoToken()}`,
+      Authorization: `Fabrica_ShippoToken ${getFabrica_ShippoToken()}`,
       "Content-Type": "application/json",
       "SHIPPO-API-VERSION": "2018-02-08",
       ...init.headers,
@@ -267,7 +267,7 @@ async function shippoFetch<T>(path: string, init: RequestInit) {
 
   if (!response.ok) {
     const body = await response.text()
-    throw new Error(body || "Shippo request failed.")
+    throw new Error(body || "Fabrica_Shippo request failed.")
   }
 
   return response.json() as Promise<T>
@@ -281,17 +281,17 @@ function defaultShippingRate(policies: OrderPolicies, reason?: string): Shipping
     serviceLevel: "Store-arranged delivery",
     amount: Math.max(0, policies.shippingAmount),
     currency: "INR",
-    durationTerms: reason || "Shippo did not return carrier rates for this address, so the store default shipping charge will be used.",
+    durationTerms: reason || "Fabrica_Shippo did not return carrier rates for this address, so the store default shipping charge will be used.",
     fallback: true,
   }
 }
 
 function shouldUseFallbackRate(error: Error) {
   const message = error.message.toLowerCase()
-  return !message.includes("shippo is not configured") && !message.includes("sender address is incomplete")
+  return !message.includes("fabrica_shippo is not configured") && !message.includes("sender address is incomplete")
 }
 
-function mapShippoRate(rate: Record<string, unknown>): ShippingRateOption {
+function mapFabrica_ShippoRate(rate: Record<string, unknown>): ShippingRateOption {
   const servicelevel = isRecord(rate.servicelevel) ? rate.servicelevel : {}
   return {
     id: requireString(rate.object_id),
@@ -304,38 +304,38 @@ function mapShippoRate(rate: Record<string, unknown>): ShippingRateOption {
   }
 }
 
-export async function getShippoShippingRates(address: SavedAddress, items: CartItem[], userEmail?: string) {
+export async function getFabrica_ShippoShippingRates(address: SavedAddress, items: CartItem[], userEmail?: string) {
   const policies = await getCommercePolicies()
   if (!policies.automaticShippingEnabled) return []
 
   try {
-    const shipment = await shippoFetch<{ rates?: unknown[]; messages?: unknown[] }>("shipments/", {
+    const shipment = await fabrica_shippoFetch<{ rates?: unknown[]; messages?: unknown[] }>("shipments/", {
       method: "POST",
       body: JSON.stringify({
-        address_from: shippoFromAddress(policies),
-        address_to: addressToShippo(address, userEmail),
+        address_from: fabrica_shippoFromAddress(policies),
+        address_to: addressToFabrica_Shippo(address, userEmail),
         parcels: [defaultParcel(policies, items)],
         async: false,
       }),
     })
 
-    const rates = Array.isArray(shipment.rates) ? shipment.rates.filter(isRecord).map(mapShippoRate) : []
+    const rates = Array.isArray(shipment.rates) ? shipment.rates.filter(isRecord).map(mapFabrica_ShippoRate) : []
     if (rates.length) return rates.sort((a, b) => a.amount - b.amount)
 
     return [defaultShippingRate(policies)]
   } catch (error) {
     if (error instanceof Error && shouldUseFallbackRate(error)) {
-      return [defaultShippingRate(policies, "Shippo could not quote carrier rates for this address, so the store default shipping charge will be used.")]
+      return [defaultShippingRate(policies, "Fabrica_Shippo could not quote carrier rates for this address, so the store default shipping charge will be used.")]
     }
 
     throw error
   }
 }
 
-async function createShippoTransaction(rateId: string, policies: OrderPolicies): Promise<ShippingLabel> {
-  const transaction = await shippoFetch<Record<string, unknown>>("transactions", {
+async function createFabrica_ShippoTransaction(rateId: string, policies: OrderPolicies): Promise<ShippingLabel> {
+  const transaction = await fabrica_shippoFetch<Record<string, unknown>>("transactions", {
     method: "POST",
-    body: JSON.stringify({ rate: rateId, async: false, label_file_type: policies.shippoLabelFileType }),
+    body: JSON.stringify({ rate: rateId, async: false, label_file_type: policies.fabrica_shippoLabelFileType }),
   })
 
   const messages = Array.isArray(transaction.messages)
@@ -343,7 +343,7 @@ async function createShippoTransaction(rateId: string, policies: OrderPolicies):
     : undefined
 
   if (requireString(transaction.object_state) === "INVALID") {
-    throw new Error(messages?.join(" ") || "Shippo could not create the shipping label.")
+    throw new Error(messages?.join(" ") || "Fabrica_Shippo could not create the shipping label.")
   }
 
   return {
@@ -357,7 +357,7 @@ async function createShippoTransaction(rateId: string, policies: OrderPolicies):
 }
 
 async function rest(path: string, init: RequestInit = {}) {
-  const config = getSupabaseConfig()
+  const config = getFabricaConfig()
   const response = await fetch(`${config.url}/rest/v1/${path}`, {
     ...init,
     headers: headers(config.serviceRoleKey, init.headers),
@@ -384,28 +384,28 @@ export async function getCommercePolicies(): Promise<OrderPolicies> {
     freeShippingThreshold: numberValue(policy.free_shipping_threshold, 200),
     taxRate: numberValue(policy.tax_rate, 8),
     automaticShippingEnabled: requireBoolean(policy.automatic_shipping_enabled, false),
-    shippoFromAddress: {
-      name: requireString(policy.shippo_from_name, emptyPolicies.shippoFromAddress.name),
-      company: requireString(policy.shippo_from_company, emptyPolicies.shippoFromAddress.company),
-      street1: requireString(policy.shippo_from_street1, emptyPolicies.shippoFromAddress.street1),
-      street2: requireString(policy.shippo_from_street2, emptyPolicies.shippoFromAddress.street2),
-      city: requireString(policy.shippo_from_city, emptyPolicies.shippoFromAddress.city),
-      state: requireString(policy.shippo_from_state, emptyPolicies.shippoFromAddress.state),
-      zip: requireString(policy.shippo_from_zip, emptyPolicies.shippoFromAddress.zip),
-      country: requireString(policy.shippo_from_country, emptyPolicies.shippoFromAddress.country),
-      phone: requireString(policy.shippo_from_phone, emptyPolicies.shippoFromAddress.phone),
-      email: requireString(policy.shippo_from_email, emptyPolicies.shippoFromAddress.email),
-      isResidential: requireBoolean(policy.shippo_from_is_residential, emptyPolicies.shippoFromAddress.isResidential),
+    fabrica_shippoFromAddress: {
+      name: requireString(policy.fabrica_shippo_from_name, emptyPolicies.fabrica_shippoFromAddress.name),
+      company: requireString(policy.fabrica_shippo_from_company, emptyPolicies.fabrica_shippoFromAddress.company),
+      street1: requireString(policy.fabrica_shippo_from_street1, emptyPolicies.fabrica_shippoFromAddress.street1),
+      street2: requireString(policy.fabrica_shippo_from_street2, emptyPolicies.fabrica_shippoFromAddress.street2),
+      city: requireString(policy.fabrica_shippo_from_city, emptyPolicies.fabrica_shippoFromAddress.city),
+      state: requireString(policy.fabrica_shippo_from_state, emptyPolicies.fabrica_shippoFromAddress.state),
+      zip: requireString(policy.fabrica_shippo_from_zip, emptyPolicies.fabrica_shippoFromAddress.zip),
+      country: requireString(policy.fabrica_shippo_from_country, emptyPolicies.fabrica_shippoFromAddress.country),
+      phone: requireString(policy.fabrica_shippo_from_phone, emptyPolicies.fabrica_shippoFromAddress.phone),
+      email: requireString(policy.fabrica_shippo_from_email, emptyPolicies.fabrica_shippoFromAddress.email),
+      isResidential: requireBoolean(policy.fabrica_shippo_from_is_residential, emptyPolicies.fabrica_shippoFromAddress.isResidential),
     },
-    shippoParcelDefaults: {
-      length: numberValue(policy.shippo_parcel_length, emptyPolicies.shippoParcelDefaults.length),
-      width: numberValue(policy.shippo_parcel_width, emptyPolicies.shippoParcelDefaults.width),
-      height: numberValue(policy.shippo_parcel_height, emptyPolicies.shippoParcelDefaults.height),
-      weight: numberValue(policy.shippo_parcel_weight, emptyPolicies.shippoParcelDefaults.weight),
-      distanceUnit: requireString(policy.shippo_parcel_distance_unit, emptyPolicies.shippoParcelDefaults.distanceUnit) === "cm" ? "cm" : "in",
-      massUnit: ["lb", "oz", "g", "kg"].includes(requireString(policy.shippo_parcel_mass_unit)) ? requireString(policy.shippo_parcel_mass_unit) as "lb" | "oz" | "g" | "kg" : emptyPolicies.shippoParcelDefaults.massUnit,
+    fabrica_shippoParcelDefaults: {
+      length: numberValue(policy.fabrica_shippo_parcel_length, emptyPolicies.fabrica_shippoParcelDefaults.length),
+      width: numberValue(policy.fabrica_shippo_parcel_width, emptyPolicies.fabrica_shippoParcelDefaults.width),
+      height: numberValue(policy.fabrica_shippo_parcel_height, emptyPolicies.fabrica_shippoParcelDefaults.height),
+      weight: numberValue(policy.fabrica_shippo_parcel_weight, emptyPolicies.fabrica_shippoParcelDefaults.weight),
+      distanceUnit: requireString(policy.fabrica_shippo_parcel_distance_unit, emptyPolicies.fabrica_shippoParcelDefaults.distanceUnit) === "cm" ? "cm" : "in",
+      massUnit: ["lb", "oz", "g", "kg"].includes(requireString(policy.fabrica_shippo_parcel_mass_unit)) ? requireString(policy.fabrica_shippo_parcel_mass_unit) as "lb" | "oz" | "g" | "kg" : emptyPolicies.fabrica_shippoParcelDefaults.massUnit,
     },
-    shippoLabelFileType: validShippoLabelFileType(policy.shippo_label_file_type),
+    fabrica_shippoLabelFileType: validFabrica_ShippoLabelFileType(policy.fabrica_shippo_label_file_type),
     coupons: couponRows.map(mapCoupon),
   }
 }
@@ -420,24 +420,24 @@ export async function saveCommercePolicies(policies: OrderPolicies) {
       free_shipping_threshold: policies.freeShippingThreshold,
       tax_rate: policies.taxRate,
       automatic_shipping_enabled: policies.automaticShippingEnabled,
-      shippo_from_name: policies.shippoFromAddress.name,
-      shippo_from_company: policies.shippoFromAddress.company,
-      shippo_from_street1: policies.shippoFromAddress.street1,
-      shippo_from_street2: policies.shippoFromAddress.street2,
-      shippo_from_city: policies.shippoFromAddress.city,
-      shippo_from_state: policies.shippoFromAddress.state,
-      shippo_from_zip: policies.shippoFromAddress.zip,
-      shippo_from_country: policies.shippoFromAddress.country,
-      shippo_from_phone: policies.shippoFromAddress.phone,
-      shippo_from_email: policies.shippoFromAddress.email,
-      shippo_from_is_residential: policies.shippoFromAddress.isResidential,
-      shippo_parcel_length: policies.shippoParcelDefaults.length,
-      shippo_parcel_width: policies.shippoParcelDefaults.width,
-      shippo_parcel_height: policies.shippoParcelDefaults.height,
-      shippo_parcel_weight: policies.shippoParcelDefaults.weight,
-      shippo_parcel_distance_unit: policies.shippoParcelDefaults.distanceUnit,
-      shippo_parcel_mass_unit: policies.shippoParcelDefaults.massUnit,
-      shippo_label_file_type: policies.shippoLabelFileType,
+      fabrica_shippo_from_name: policies.fabrica_shippoFromAddress.name,
+      fabrica_shippo_from_company: policies.fabrica_shippoFromAddress.company,
+      fabrica_shippo_from_street1: policies.fabrica_shippoFromAddress.street1,
+      fabrica_shippo_from_street2: policies.fabrica_shippoFromAddress.street2,
+      fabrica_shippo_from_city: policies.fabrica_shippoFromAddress.city,
+      fabrica_shippo_from_state: policies.fabrica_shippoFromAddress.state,
+      fabrica_shippo_from_zip: policies.fabrica_shippoFromAddress.zip,
+      fabrica_shippo_from_country: policies.fabrica_shippoFromAddress.country,
+      fabrica_shippo_from_phone: policies.fabrica_shippoFromAddress.phone,
+      fabrica_shippo_from_email: policies.fabrica_shippoFromAddress.email,
+      fabrica_shippo_from_is_residential: policies.fabrica_shippoFromAddress.isResidential,
+      fabrica_shippo_parcel_length: policies.fabrica_shippoParcelDefaults.length,
+      fabrica_shippo_parcel_width: policies.fabrica_shippoParcelDefaults.width,
+      fabrica_shippo_parcel_height: policies.fabrica_shippoParcelDefaults.height,
+      fabrica_shippo_parcel_weight: policies.fabrica_shippoParcelDefaults.weight,
+      fabrica_shippo_parcel_distance_unit: policies.fabrica_shippoParcelDefaults.distanceUnit,
+      fabrica_shippo_parcel_mass_unit: policies.fabrica_shippoParcelDefaults.massUnit,
+      fabrica_shippo_label_file_type: policies.fabrica_shippoLabelFileType,
       updated_at: new Date().toISOString(),
     }),
   })
@@ -508,7 +508,7 @@ export async function createCommerceOrder(order: CustomerOrder, userId?: string)
   const [resolvedUserId, resolvedCouponCode, shippingLabel] = await Promise.all([
     resolveOrderUserId(order.userEmail, userId),
     resolveOrderCouponCode(order.totals.coupon?.code),
-    policies.automaticShippingEnabled && order.paymentVerified && order.totals.shippingOption && !order.totals.shippingOption.fallback ? createShippoTransaction(order.totals.shippingOption.id, policies) : Promise.resolve(undefined),
+    policies.automaticShippingEnabled && order.paymentVerified && order.totals.shippingOption && !order.totals.shippingOption.fallback ? createFabrica_ShippoTransaction(order.totals.shippingOption.id, policies) : Promise.resolve(undefined),
   ])
 
   await rest("orders", {
@@ -574,7 +574,7 @@ export async function getCommerceUsers() {
 }
 
 export async function inviteCommerceUser(input: { email: string; firstName?: string; lastName?: string; phone?: string; redirectTo?: string }) {
-  const config = getSupabaseConfig()
+  const config = getFabricaConfig()
   const email = input.email.trim().toLowerCase()
   if (!email) throw new Error("Email is required to invite a user.")
 
@@ -611,7 +611,7 @@ export async function getCommerceUserByEmail(email: string) {
 
 export async function getCommerceAddresses(userId: string, userEmail?: string) {
   const resolvedUserId = await resolveOrderUserId(userEmail ?? "", userId)
-  if (!resolvedUserId) throw new Error("Account profile was not found in Supabase. Please log out and log in again.")
+  if (!resolvedUserId) throw new Error("Account profile was not found in Fabrica. Please log out and log in again.")
 
   const response = await rest(`saved_addresses?user_id=eq.${encodeURIComponent(resolvedUserId)}&select=*&order=created_at.asc`)
   const rows = (await response.json()) as Array<Record<string, unknown>>
@@ -620,7 +620,7 @@ export async function getCommerceAddresses(userId: string, userEmail?: string) {
 
 export async function saveCommerceAddresses(userId: string, addresses: SavedAddress[], userEmail?: string) {
   const resolvedUserId = await resolveOrderUserId(userEmail ?? "", userId)
-  if (!resolvedUserId) throw new Error("Account profile was not found in Supabase. Please log out and log in again.")
+  if (!resolvedUserId) throw new Error("Account profile was not found in Fabrica. Please log out and log in again.")
 
   await rest(`saved_addresses?user_id=eq.${encodeURIComponent(resolvedUserId)}`, { method: "DELETE" })
   if (!addresses.length) return []
@@ -648,9 +648,9 @@ export async function saveCommerceAddresses(userId: string, addresses: SavedAddr
   return rows.map(mapAddress)
 }
 
-export async function supabaseAuthSignUp(user: CommerceUser, password: string, redirectTo?: string) {
-  const config = getSupabaseConfig()
-  if (!config.anonKey) throw new Error("Supabase anon key is not configured. Add SUPABASE_ANON_KEY or NEXT_PUBLIC_SUPABASE_ANON_KEY.")
+export async function fabricaAuthSignUp(user: CommerceUser, password: string, redirectTo?: string) {
+  const config = getFabricaConfig()
+  if (!config.anonKey) throw new Error("Fabrica anon key is not configured. Add FABRICA_ANON_KEY or NEXT_PUBLIC_FABRICA_ANON_KEY.")
   const response = await fetch(`${config.url}/auth/v1/signup${redirectTo ? `?redirect_to=${encodeURIComponent(redirectTo)}` : ""}`, {
     method: "POST",
     headers: { apikey: config.anonKey, "Content-Type": "application/json" },
@@ -666,9 +666,9 @@ export async function supabaseAuthSignUp(user: CommerceUser, password: string, r
   }
 }
 
-export async function supabaseAuthLogin(email: string, password: string) {
-  const config = getSupabaseConfig()
-  if (!config.anonKey) throw new Error("Supabase anon key is not configured. Add SUPABASE_ANON_KEY or NEXT_PUBLIC_SUPABASE_ANON_KEY.")
+export async function fabricaAuthLogin(email: string, password: string) {
+  const config = getFabricaConfig()
+  if (!config.anonKey) throw new Error("Fabrica anon key is not configured. Add FABRICA_ANON_KEY or NEXT_PUBLIC_FABRICA_ANON_KEY.")
   const response = await fetch(`${config.url}/auth/v1/token?grant_type=password`, {
     method: "POST",
     headers: { apikey: config.anonKey, "Content-Type": "application/json" },
@@ -679,9 +679,9 @@ export async function supabaseAuthLogin(email: string, password: string) {
   return payload.user
 }
 
-export async function supabaseRecoverPassword(email: string, redirectTo?: string) {
-  const config = getSupabaseConfig()
-  if (!config.anonKey) throw new Error("Supabase anon key is not configured. Add SUPABASE_ANON_KEY or NEXT_PUBLIC_SUPABASE_ANON_KEY.")
+export async function fabricaRecoverPassword(email: string, redirectTo?: string) {
+  const config = getFabricaConfig()
+  if (!config.anonKey) throw new Error("Fabrica anon key is not configured. Add FABRICA_ANON_KEY or NEXT_PUBLIC_FABRICA_ANON_KEY.")
   const response = await fetch(`${config.url}/auth/v1/recover${redirectTo ? `?redirect_to=${encodeURIComponent(redirectTo)}` : ""}`, {
     method: "POST",
     headers: { apikey: config.anonKey, "Content-Type": "application/json" },
@@ -690,9 +690,9 @@ export async function supabaseRecoverPassword(email: string, redirectTo?: string
   if (!response.ok) throw new Error(await response.text())
 }
 
-export function getSupabaseSocialAuthUrl(provider: SupabaseSocialProvider, redirectTo: string) {
-  const config = getSupabaseConfig()
-  if (!config.anonKey) throw new Error("Supabase anon key is not configured. Add SUPABASE_ANON_KEY or NEXT_PUBLIC_SUPABASE_ANON_KEY.")
+export function getFabricaSocialAuthUrl(provider: FabricaSocialProvider, redirectTo: string) {
+  const config = getFabricaConfig()
+  if (!config.anonKey) throw new Error("Fabrica anon key is not configured. Add FABRICA_ANON_KEY or NEXT_PUBLIC_FABRICA_ANON_KEY.")
 
   const url = new URL(`${config.url}/auth/v1/authorize`)
   url.searchParams.set("provider", provider)
@@ -700,16 +700,16 @@ export function getSupabaseSocialAuthUrl(provider: SupabaseSocialProvider, redir
   return url.toString()
 }
 
-export async function completeSupabaseSocialLogin(accessToken: string) {
-  const config = getSupabaseConfig()
-  if (!config.anonKey) throw new Error("Supabase anon key is not configured. Add SUPABASE_ANON_KEY or NEXT_PUBLIC_SUPABASE_ANON_KEY.")
+export async function completeFabricaSocialLogin(accessToken: string) {
+  const config = getFabricaConfig()
+  if (!config.anonKey) throw new Error("Fabrica anon key is not configured. Add FABRICA_ANON_KEY or NEXT_PUBLIC_FABRICA_ANON_KEY.")
 
   const response = await fetch(`${config.url}/auth/v1/user`, {
     headers: headers(config.anonKey, { Authorization: `Bearer ${accessToken}` }),
   })
   if (!response.ok) throw new Error(await response.text())
 
-  const authUser = (await response.json()) as SupabaseAuthUser
+  const authUser = (await response.json()) as FabricaAuthUser
   const metadata = authUser.user_metadata ?? {}
   const identityData = authUser.identities?.find((identity) => identity.identity_data)?.identity_data ?? {}
   const email = firstString(authUser.email, metadata.email, identityData.email)

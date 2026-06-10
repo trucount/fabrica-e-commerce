@@ -5,12 +5,12 @@ export type SiteContent = {
 
 const SITE_CONTENT_ID = "site"
 
-function getSupabaseConfig() {
-  const url = process.env.SUPABASE_URL
-  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY
+function getFabricaConfig() {
+  const url = process.env.FABRICA_URL
+  const serviceRoleKey = process.env.FABRICA_SERVICE_ROLE_KEY
 
   if (!url || !serviceRoleKey) {
-    throw new Error("Supabase is not configured. Add SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY to Vercel.")
+    throw new Error("Fabrica is not configured. Add FABRICA_URL and FABRICA_SERVICE_ROLE_KEY to Vercel.")
   }
 
   return {
@@ -20,7 +20,7 @@ function getSupabaseConfig() {
 }
 
 export async function getSiteContent(): Promise<SiteContent> {
-  const config = getSupabaseConfig()
+  const config = getFabricaConfig()
   const response = await fetch(`${config.url}/rest/v1/site_content?id=eq.${SITE_CONTENT_ID}&select=content&limit=1`, {
     headers: {
       apikey: config.serviceRoleKey,
@@ -30,20 +30,20 @@ export async function getSiteContent(): Promise<SiteContent> {
   })
 
   if (!response.ok) {
-    throw new Error(`Failed to load site content from Supabase: ${await response.text()}`)
+    throw new Error(`Failed to load site content from Fabrica: ${await response.text()}`)
   }
 
   const rows = (await response.json()) as Array<{ content: unknown }>
 
   if (!rows[0]) {
-    throw new Error('Site content row was not found in Supabase. Run supabase/page-content.sql to seed id "site".')
+    throw new Error('Site content row was not found in Fabrica. Run fabrica/page-content.sql to seed id "site".')
   }
 
   return parseSiteContent(rows[0].content)
 }
 
 export async function saveSiteContent(content: SiteContent) {
-  const config = getSupabaseConfig()
+  const config = getFabricaConfig()
   const response = await fetch(`${config.url}/rest/v1/site_content`, {
     method: "POST",
     headers: {
@@ -66,17 +66,17 @@ export async function saveSiteContent(content: SiteContent) {
 
 function parseSiteContent(content: unknown): SiteContent {
   if (!isRecord(content)) {
-    throw new Error("Supabase site content is missing or invalid.")
+    throw new Error("Fabrica site content is missing or invalid.")
   }
 
   const tickerMessages = content.tickerMessages
 
   if (!Array.isArray(tickerMessages) || tickerMessages.some((item) => typeof item !== "string" || !item.trim())) {
-    throw new Error('Supabase site content field "tickerMessages" must be a non-empty string array.')
+    throw new Error('Fabrica site content field "tickerMessages" must be a non-empty string array.')
   }
 
   if (!tickerMessages.length) {
-    throw new Error('Supabase site content field "tickerMessages" must include at least one message.')
+    throw new Error('Fabrica site content field "tickerMessages" must include at least one message.')
   }
 
   return {
@@ -89,7 +89,7 @@ function getString(content: Record<string, unknown>, key: string) {
   const value = content[key]
 
   if (typeof value !== "string" || !value.trim()) {
-    throw new Error(`Supabase site content field "${key}" is required.`)
+    throw new Error(`Fabrica site content field "${key}" is required.`)
   }
 
   return value

@@ -155,7 +155,7 @@ export default function OrderDetailsPage() {
         </section>
       </main>
       <footer className="mt-12 pb-8 text-center print:hidden">
-        <p className="text-xs tracking-widest text-muted-foreground uppercase">Powered by Sparrow AI Solutions</p>
+        <p className="text-xs tracking-widest text-muted-foreground uppercase">Powered by Fabrica AI Solutions</p>
       </footer>
     </div>
   )

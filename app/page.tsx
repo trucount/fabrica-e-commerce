@@ -139,7 +139,7 @@ export default async function Home() {
             </div>
           </div>
           <div className="border-t border-border mt-6 sm:mt-8 pt-6 sm:pt-8 text-center text-xs sm:text-sm text-muted-foreground">
-            <p>Powered by Sparrow AI Solutions</p>
+            <p>Powered by Fabrica AI Solutions</p>
           </div>
         </div>
       </footer>

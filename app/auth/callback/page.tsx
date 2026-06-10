@@ -32,7 +32,7 @@ function CallbackContent() {
       }
 
       if (!accessToken) {
-        setError("Supabase did not return a social login token. Confirm the provider is enabled and uses the implicit OAuth flow.")
+        setError("Fabrica did not return a social login token. Confirm the provider is enabled and uses the implicit OAuth flow.")
         return
       }
 

@@ -1,5 +1,5 @@
--- Combined Supabase setup for the storefront.
--- Run this once in Supabase SQL editor. It is safe to rerun.
+-- Combined Fabrica setup for the storefront.
+-- Run this once in Fabrica SQL editor. It is safe to rerun.
 -- It includes editable page content, collections, storage bucket, products,
 -- and future-ready commerce tables for users, addresses, policies, coupons, and orders.
 
@@ -239,7 +239,7 @@ set name = excluded.name,
 
 -- Commerce tables -------------------------------------------------------------
 -- Current app code stores these client-side today; these tables are ready for
--- moving users, addresses, policies, coupons, and orders fully into Supabase.
+-- moving users, addresses, policies, coupons, and orders fully into Fabrica.
 
 create table if not exists public.app_users (
   id uuid primary key default gen_random_uuid(),
@@ -307,47 +307,47 @@ create table if not exists public.order_policies (
   free_shipping_threshold numeric(10, 2) not null default 200 check (free_shipping_threshold >= 0),
   tax_rate numeric(5, 2) not null default 8 check (tax_rate >= 0),
   automatic_shipping_enabled boolean not null default false,
-  shippo_from_name text not null default '',
-  shippo_from_company text not null default '',
-  shippo_from_street1 text not null default '',
-  shippo_from_street2 text not null default '',
-  shippo_from_city text not null default '',
-  shippo_from_state text not null default '',
-  shippo_from_zip text not null default '',
-  shippo_from_country text not null default 'IN',
-  shippo_from_phone text not null default '',
-  shippo_from_email text not null default '',
-  shippo_from_is_residential boolean not null default false,
-  shippo_parcel_length numeric(10, 2) not null default 10 check (shippo_parcel_length > 0),
-  shippo_parcel_width numeric(10, 2) not null default 10 check (shippo_parcel_width > 0),
-  shippo_parcel_height numeric(10, 2) not null default 4 check (shippo_parcel_height > 0),
-  shippo_parcel_weight numeric(10, 2) not null default 1 check (shippo_parcel_weight > 0),
-  shippo_parcel_distance_unit text not null default 'in' check (shippo_parcel_distance_unit in ('in', 'cm')),
-  shippo_parcel_mass_unit text not null default 'lb' check (shippo_parcel_mass_unit in ('lb', 'oz', 'g', 'kg')),
-  shippo_label_file_type text not null default 'PDF_4x6' check (shippo_label_file_type in ('PNG', 'PNG_2.3x7.5', 'PDF', 'PDF_2.3x7.5', 'PDF_4x6', 'PDF_4x8', 'PDF_A4', 'PDF_A5', 'PDF_A6', 'ZPLII')),
+  fabrica_shippo_from_name text not null default '',
+  fabrica_shippo_from_company text not null default '',
+  fabrica_shippo_from_street1 text not null default '',
+  fabrica_shippo_from_street2 text not null default '',
+  fabrica_shippo_from_city text not null default '',
+  fabrica_shippo_from_state text not null default '',
+  fabrica_shippo_from_zip text not null default '',
+  fabrica_shippo_from_country text not null default 'IN',
+  fabrica_shippo_from_phone text not null default '',
+  fabrica_shippo_from_email text not null default '',
+  fabrica_shippo_from_is_residential boolean not null default false,
+  fabrica_shippo_parcel_length numeric(10, 2) not null default 10 check (fabrica_shippo_parcel_length > 0),
+  fabrica_shippo_parcel_width numeric(10, 2) not null default 10 check (fabrica_shippo_parcel_width > 0),
+  fabrica_shippo_parcel_height numeric(10, 2) not null default 4 check (fabrica_shippo_parcel_height > 0),
+  fabrica_shippo_parcel_weight numeric(10, 2) not null default 1 check (fabrica_shippo_parcel_weight > 0),
+  fabrica_shippo_parcel_distance_unit text not null default 'in' check (fabrica_shippo_parcel_distance_unit in ('in', 'cm')),
+  fabrica_shippo_parcel_mass_unit text not null default 'lb' check (fabrica_shippo_parcel_mass_unit in ('lb', 'oz', 'g', 'kg')),
+  fabrica_shippo_label_file_type text not null default 'PDF_4x6' check (fabrica_shippo_label_file_type in ('PNG', 'PNG_2.3x7.5', 'PDF', 'PDF_2.3x7.5', 'PDF_4x6', 'PDF_4x8', 'PDF_A4', 'PDF_A5', 'PDF_A6', 'ZPLII')),
   updated_at timestamptz not null default now()
 );
 
 alter table public.order_policies
   add column if not exists automatic_shipping_enabled boolean not null default false,
-  add column if not exists shippo_from_name text not null default '',
-  add column if not exists shippo_from_company text not null default '',
-  add column if not exists shippo_from_street1 text not null default '',
-  add column if not exists shippo_from_street2 text not null default '',
-  add column if not exists shippo_from_city text not null default '',
-  add column if not exists shippo_from_state text not null default '',
-  add column if not exists shippo_from_zip text not null default '',
-  add column if not exists shippo_from_country text not null default 'IN',
-  add column if not exists shippo_from_phone text not null default '',
-  add column if not exists shippo_from_email text not null default '',
-  add column if not exists shippo_from_is_residential boolean not null default false,
-  add column if not exists shippo_parcel_length numeric(10, 2) not null default 10,
-  add column if not exists shippo_parcel_width numeric(10, 2) not null default 10,
-  add column if not exists shippo_parcel_height numeric(10, 2) not null default 4,
-  add column if not exists shippo_parcel_weight numeric(10, 2) not null default 1,
-  add column if not exists shippo_parcel_distance_unit text not null default 'in',
-  add column if not exists shippo_parcel_mass_unit text not null default 'lb',
-  add column if not exists shippo_label_file_type text not null default 'PDF_4x6';
+  add column if not exists fabrica_shippo_from_name text not null default '',
+  add column if not exists fabrica_shippo_from_company text not null default '',
+  add column if not exists fabrica_shippo_from_street1 text not null default '',
+  add column if not exists fabrica_shippo_from_street2 text not null default '',
+  add column if not exists fabrica_shippo_from_city text not null default '',
+  add column if not exists fabrica_shippo_from_state text not null default '',
+  add column if not exists fabrica_shippo_from_zip text not null default '',
+  add column if not exists fabrica_shippo_from_country text not null default 'IN',
+  add column if not exists fabrica_shippo_from_phone text not null default '',
+  add column if not exists fabrica_shippo_from_email text not null default '',
+  add column if not exists fabrica_shippo_from_is_residential boolean not null default false,
+  add column if not exists fabrica_shippo_parcel_length numeric(10, 2) not null default 10,
+  add column if not exists fabrica_shippo_parcel_width numeric(10, 2) not null default 10,
+  add column if not exists fabrica_shippo_parcel_height numeric(10, 2) not null default 4,
+  add column if not exists fabrica_shippo_parcel_weight numeric(10, 2) not null default 1,
+  add column if not exists fabrica_shippo_parcel_distance_unit text not null default 'in',
+  add column if not exists fabrica_shippo_parcel_mass_unit text not null default 'lb',
+  add column if not exists fabrica_shippo_label_file_type text not null default 'PDF_4x6';
 
 insert into public.order_policies (id, shipping_amount, free_shipping_threshold, tax_rate, automatic_shipping_enabled, updated_at)
 values (true, 15, 200, 8, false, now())
@@ -486,6 +486,6 @@ on public.collections
 for select
 using (true);
 
--- Commerce writes are performed by Next.js API routes with SUPABASE_SERVICE_ROLE_KEY
+-- Commerce writes are performed by Next.js API routes with FABRICA_SERVICE_ROLE_KEY
 -- so admin policy changes, orders, order items, users, and addresses persist even
 -- while row-level security protects those tables from direct anonymous writes.

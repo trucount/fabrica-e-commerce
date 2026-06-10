@@ -29,7 +29,7 @@ export function SavedAddresses() {
           setAddresses(nextAddresses)
           setError("")
         })
-        .catch((error) => setError(error instanceof Error ? error.message : "Supabase addresses could not be loaded."))
+        .catch((error) => setError(error instanceof Error ? error.message : "Fabrica addresses could not be loaded."))
     }
   }, [])
 
@@ -40,7 +40,7 @@ export function SavedAddresses() {
       setAddresses(saved)
       setError("")
     } catch (error) {
-      const message = error instanceof Error ? error.message : "Supabase save failed."
+      const message = error instanceof Error ? error.message : "Fabrica save failed."
       setError(message)
       toast({ title: "Address save failed", description: message, variant: "destructive" })
       throw error

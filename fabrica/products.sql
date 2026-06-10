@@ -1,5 +1,5 @@
 -- Products table for Shop, Product detail pages, and Home product sections.
--- Run this in Supabase SQL editor after supabase/collections.sql.
+-- Run this in Fabrica SQL editor after fabrica/collections.sql.
 
 create table if not exists public.products (
   id text primary key,

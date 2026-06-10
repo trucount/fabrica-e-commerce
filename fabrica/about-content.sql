@@ -1,4 +1,4 @@
--- Run this in the Supabase SQL editor before using /edit/about.
+-- Run this in the Fabrica SQL editor before using /edit/about.
 create table if not exists public.site_content (
   id text primary key,
   content jsonb not null,
@@ -40,6 +40,6 @@ values (
 )
 on conflict (id) do nothing;
 
--- Keep reads/writes private. The Next.js server uses SUPABASE_SERVICE_ROLE_KEY,
+-- Keep reads/writes private. The Next.js server uses FABRICA_SERVICE_ROLE_KEY,
 -- so no public RLS policy is required for this table.
 alter table public.site_content enable row level security;

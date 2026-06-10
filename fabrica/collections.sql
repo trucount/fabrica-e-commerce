@@ -1,4 +1,4 @@
--- Run this in the Supabase SQL editor before using /collections or /admin collections.
+-- Run this in the Fabrica SQL editor before using /collections or /admin collections.
 create table if not exists public.collections (
   id text primary key,
   name text not null,
@@ -62,6 +62,6 @@ values ('pic', 'pic', true)
 on conflict (id) do update
 set public = excluded.public;
 
--- Keep table writes private. The Next.js server uses SUPABASE_SERVICE_ROLE_KEY,
+-- Keep table writes private. The Next.js server uses FABRICA_SERVICE_ROLE_KEY,
 -- so no public table RLS policy is required for admin CRUD.
 alter table public.collections enable row level security;

@@ -6,7 +6,7 @@ import "./globals.css"
 import { CartProvider } from "@/components/cart-provider"
 import { Toaster } from "@/components/ui/toaster"
 import { ShippingTicker } from "@/components/shipping-ticker"
-import { SparrowChatbot } from "@/components/sparrow-chatbot"
+import { FabricaChatbot } from "@/components/fabrica-chatbot"
 import Script from "next/script"
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans" })
@@ -83,7 +83,7 @@ export default function RootLayout({
         <CartProvider>
           <ShippingTicker />
           {children}
-          <SparrowChatbot />
+          <FabricaChatbot />
           <Toaster />
         </CartProvider>
         <Analytics />

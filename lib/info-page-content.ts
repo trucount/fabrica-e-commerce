@@ -21,12 +21,12 @@ function getContentId(slug: InfoPageSlug) {
   return `page:${slug}`
 }
 
-function getSupabaseConfig() {
-  const url = process.env.SUPABASE_URL
-  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY
+function getFabricaConfig() {
+  const url = process.env.FABRICA_URL
+  const serviceRoleKey = process.env.FABRICA_SERVICE_ROLE_KEY
 
   if (!url || !serviceRoleKey) {
-    throw new Error("Supabase is not configured. Add SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY to Vercel.")
+    throw new Error("Fabrica is not configured. Add FABRICA_URL and FABRICA_SERVICE_ROLE_KEY to Vercel.")
   }
 
   return {
@@ -44,7 +44,7 @@ export function parseInfoPageSlug(slug: string): InfoPageSlug {
 }
 
 export async function getInfoPageContent(slug: InfoPageSlug): Promise<InfoPageContent> {
-  const config = getSupabaseConfig()
+  const config = getFabricaConfig()
   const id = getContentId(slug)
   const response = await fetch(`${config.url}/rest/v1/site_content?id=eq.${id}&select=content&limit=1`, {
     headers: {
@@ -55,20 +55,20 @@ export async function getInfoPageContent(slug: InfoPageSlug): Promise<InfoPageCo
   })
 
   if (!response.ok) {
-    throw new Error(`Failed to load ${slug} content from Supabase: ${await response.text()}`)
+    throw new Error(`Failed to load ${slug} content from Fabrica: ${await response.text()}`)
   }
 
   const rows = (await response.json()) as Array<{ content: unknown }>
 
   if (!rows[0]) {
-    throw new Error(`${slug} content row was not found in Supabase. Run supabase/page-content.sql to seed id "${id}".`)
+    throw new Error(`${slug} content row was not found in Fabrica. Run fabrica/page-content.sql to seed id "${id}".`)
   }
 
   return parseInfoPageContent(rows[0].content)
 }
 
 export async function saveInfoPageContent(slug: InfoPageSlug, content: InfoPageContent) {
-  const config = getSupabaseConfig()
+  const config = getFabricaConfig()
   const response = await fetch(`${config.url}/rest/v1/site_content`, {
     method: "POST",
     headers: {
@@ -91,13 +91,13 @@ export async function saveInfoPageContent(slug: InfoPageSlug, content: InfoPageC
 
 function parseInfoPageContent(content: unknown): InfoPageContent {
   if (!isRecord(content)) {
-    throw new Error("Supabase page content is missing or invalid.")
+    throw new Error("Fabrica page content is missing or invalid.")
   }
 
   const body = content.body
 
   if (!Array.isArray(body) || body.some((item) => typeof item !== "string" || !item.trim()) || !body.length) {
-    throw new Error('Supabase page content field "body" must be a non-empty string array.')
+    throw new Error('Fabrica page content field "body" must be a non-empty string array.')
   }
 
   return {
@@ -130,7 +130,7 @@ function getString(content: Record<string, unknown>, key: string) {
   const value = content[key]
 
   if (typeof value !== "string" || !value.trim()) {
-    throw new Error(`Supabase page content field "${key}" is required.`)
+    throw new Error(`Fabrica page content field "${key}" is required.`)
   }
 
   return value

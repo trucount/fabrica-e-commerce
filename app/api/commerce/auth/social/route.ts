@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server"
-import { getSupabaseSocialAuthUrl, type SupabaseSocialProvider } from "@/lib/commerce-server"
+import { getFabricaSocialAuthUrl, type FabricaSocialProvider } from "@/lib/commerce-server"
 
-const socialProviders = new Set<SupabaseSocialProvider>(["clerk", "google", "github"])
+const socialProviders = new Set<FabricaSocialProvider>(["clerk", "google", "github"])
 
 function cleanNext(value: string | null) {
   if (!value || !value.startsWith("/") || value.startsWith("//")) return "/profile"
@@ -11,7 +11,7 @@ function cleanNext(value: string | null) {
 export async function GET(request: Request) {
   try {
     const requestUrl = new URL(request.url)
-    const provider = requestUrl.searchParams.get("provider")?.toLowerCase() as SupabaseSocialProvider | null
+    const provider = requestUrl.searchParams.get("provider")?.toLowerCase() as FabricaSocialProvider | null
 
     if (!provider || !socialProviders.has(provider)) {
       return NextResponse.redirect(new URL("/login?error=unsupported-social-provider", requestUrl.origin))
@@ -21,7 +21,7 @@ export async function GET(request: Request) {
     const callbackUrl = new URL("/auth/callback", requestUrl.origin)
     callbackUrl.searchParams.set("next", next)
 
-    return NextResponse.redirect(getSupabaseSocialAuthUrl(provider, callbackUrl.toString()))
+    return NextResponse.redirect(getFabricaSocialAuthUrl(provider, callbackUrl.toString()))
   } catch (error) {
     const requestUrl = new URL(request.url)
     const loginUrl = new URL("/login", requestUrl.origin)

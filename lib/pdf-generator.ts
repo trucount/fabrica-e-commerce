@@ -314,7 +314,7 @@ export function generateOrderPdfHtml(order: CustomerOrder, brandName: string, st
     </div>
     
     <div class="footer">
-      Powered by Sparrow AI Solutions
+      Powered by Fabrica AI Solutions
     </div>
   </div>
 </body>

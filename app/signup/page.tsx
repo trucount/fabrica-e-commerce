@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { signupWithSupabase } from "@/lib/client-commerce"
+import { signupWithFabrica } from "@/lib/client-commerce"
 import { useToast } from "@/hooks/use-toast"
 
 function SignupContent() {
@@ -25,13 +25,13 @@ function SignupContent() {
     event.preventDefault()
     setIsSubmitting(true)
     try {
-      const response = await signupWithSupabase({ ...form, redirectTo: `${window.location.origin}/login` })
+      const response = await signupWithFabrica({ ...form, redirectTo: `${window.location.origin}/login` })
       if (response.emailVerified) {
         window.dispatchEvent(new Event("commerce-auth-changed"))
-        toast({ title: "Account created", description: "Your account was saved to Supabase." })
+        toast({ title: "Account created", description: "Your account was saved to Fabrica." })
         router.push(next)
       } else {
-        toast({ title: "Verify your email", description: "Supabase sent a verification email. Please verify your address before logging in." })
+        toast({ title: "Verify your email", description: "Fabrica sent a verification email. Please verify your address before logging in." })
         router.push(`/login?next=${encodeURIComponent(next)}`)
       }
     } catch (error) {
@@ -77,7 +77,7 @@ function SignupContent() {
           </div>
         </form>
         <footer className="mt-12 text-center">
-          <p className="text-xs tracking-widest text-muted-foreground uppercase">Powered by Sparrow AI Solutions</p>
+          <p className="text-xs tracking-widest text-muted-foreground uppercase">Powered by Fabrica AI Solutions</p>
         </footer>
       </main>
     </div>
