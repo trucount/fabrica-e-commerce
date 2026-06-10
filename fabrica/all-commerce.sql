@@ -17,7 +17,7 @@ values
   (
     'site',
     '{
-      "brandName": "THUDARUM",
+      "brandName": "FABRICA",
       "tickerMessages": [
         "FREE SHIPPING ON ORDERS OVER ₹200",
         "30-DAY RETURNS",
@@ -57,13 +57,13 @@ values
   (
     'about',
     '{
-      "heroTitle": "About Thudarum",
+      "heroTitle": "About Fabrica",
       "heroSubtitle": "Crafting timeless elegance for the modern gentleman",
-      "heroImageUrl": "/thudarum-burgundy-evening-suit.jpg",
+      "heroImageUrl": "/fabrica-burgundy-evening-suit.jpg",
       "storyTitle": "Our Story",
-      "storyImageUrl": "/thudarum-taupe-suit-detail.jpg",
+      "storyImageUrl": "/fabrica-taupe-suit-detail.jpg",
       "storyParagraphs": [
-        "Founded with a vision to redefine modern menswear, Thudarum represents the perfect marriage of traditional craftsmanship and contemporary design.",
+        "Founded with a vision to redefine modern menswear, Fabrica represents the perfect marriage of traditional craftsmanship and contemporary design.",
         "Every piece in our collection is meticulously crafted using premium fabrics and refined construction.",
         "Our suits and blazers are designed for the discerning customer who values garments that remain relevant for years."
       ],
@@ -73,7 +73,7 @@ values
         {"title": "Quality", "description": "We source fine materials for durability and comfort."},
         {"title": "Timelessness", "description": "Our designs transcend fleeting trends."}
       ],
-      "ctaTitle": "Experience Thudarum",
+      "ctaTitle": "Experience Fabrica",
       "ctaDescription": "Discover our latest collection of meticulously crafted suits and blazers."
     }'::jsonb,
     now()
@@ -82,7 +82,7 @@ values
   ('page:returns', '{"title":"Returns","description":"Returns information","body":["30-day return policy for unworn items."]}'::jsonb, now()),
   ('page:privacy', '{"title":"Privacy Policy","description":"Privacy information","body":["We respect your privacy and protect your data."]}'::jsonb, now()),
   ('page:terms', '{"title":"Terms of Service","description":"Terms information","body":["By using this site, you agree to our terms."]}'::jsonb, now()),
-  ('page:contact', '{"title":"Contact","description":"Contact us","body":["Reach out to our support team for help."],"contact":{"instagram":"https://instagram.com/thudarum","whatsapp":"https://wa.me/910000000000","facebook":"https://facebook.com/thudarum","phone":"+91 00000 00000","email":"support@thudarum.com"}}'::jsonb, now())
+  ('page:contact', '{"title":"Contact","description":"Contact us","body":["Reach out to our support team for help."],"contact":{"instagram":"https://instagram.com/fabrica","whatsapp":"https://wa.me/910000000000","facebook":"https://facebook.com/fabrica","phone":"+91 00000 00000","email":"support@fabrica.com"}}'::jsonb, now())
 on conflict (id) do update
 set content = excluded.content,
     updated_at = excluded.updated_at;
@@ -101,10 +101,10 @@ create table if not exists public.collections (
 
 insert into public.collections (id, name, description, image_url, item_count_label, sort_order, updated_at)
 values
-  ('executive', 'Executive Collection', 'Bold, sophisticated pieces for the modern power dresser. Featuring rich textures and commanding colors.', '/thudarum-burgundy-evening-suit.jpg', '12 items', 10, now()),
-  ('heritage', 'Heritage Collection', 'Classic tailoring with timeless appeal. Traditional patterns reimagined for contemporary elegance.', '/thudarum-green-check-blazer.jpg', '8 items', 20, now()),
-  ('contemporary', 'Contemporary Collection', 'Modern cuts and innovative styling for the forward-thinking gentleman.', '/thudarum-sky-blue-blazer.jpg', '10 items', 30, now()),
-  ('evening', 'Evening Collection', 'Luxurious velvet and satin pieces designed to make a statement at formal occasions.', '/thudarum-navy-velvet-blazer.jpg', '6 items', 40, now())
+  ('executive', 'Executive Collection', 'Bold, sophisticated pieces for the modern power dresser. Featuring rich textures and commanding colors.', '/fabrica-burgundy-evening-suit.jpg', '12 items', 10, now()),
+  ('heritage', 'Heritage Collection', 'Classic tailoring with timeless appeal. Traditional patterns reimagined for contemporary elegance.', '/fabrica-green-check-blazer.jpg', '8 items', 20, now()),
+  ('contemporary', 'Contemporary Collection', 'Modern cuts and innovative styling for the forward-thinking gentleman.', '/fabrica-sky-blue-blazer.jpg', '10 items', 30, now()),
+  ('evening', 'Evening Collection', 'Luxurious velvet and satin pieces designed to make a statement at formal occasions.', '/fabrica-navy-velvet-blazer.jpg', '6 items', 40, now())
 on conflict (id) do update
 set name = excluded.name,
     description = excluded.description,
@@ -211,14 +211,14 @@ for each row execute function public.set_updated_at();
 
 insert into public.products (id, name, price, main_image_url, gallery_image_urls, category_label, description, details, sizes, section, collection_ids, sort_order, is_active, updated_at)
 values
-  ('classic-taupe-double-breasted-suit', 'Classic Taupe Double-Breasted Suit', 1289.00, '/thudarum-taupe-suit-hero.jpg', array['/thudarum-taupe-suit-detail.jpg', '/thudarum-taupe-suit-side.jpg'], 'Suits', 'An impeccably tailored double-breasted suit in refined taupe wool with peak lapels and matching trousers.', array['100% Italian wool', 'Double-breasted closure', 'Peak lapels', 'Complete with trousers'], array['38', '40', '42', '44', '46', '48'], 'new_arrivals', array['executive', 'contemporary'], 10, true, now()),
-  ('heritage-green-check-blazer', 'Heritage Green Check Blazer', 895.00, '/thudarum-green-check-blazer.jpg', array['/thudarum-green-check-detail.jpg', '/thudarum-green-check-side.jpg'], 'Blazers', 'A distinguished houndstooth blazer with classic green patterning, refined tailoring, and gold-tone buttons.', array['Premium wool houndstooth', 'Double-breasted design', 'Gold-tone buttons', 'Made in England'], array['38', '40', '42', '44', '46', '48'], 'new_arrivals', array['heritage'], 20, true, now()),
-  ('luxe-burgundy-evening-suit', 'Luxe Burgundy Evening Suit', 1545.00, '/thudarum-burgundy-evening-suit.jpg', array['/thudarum-burgundy-suit-detail.jpg', '/thudarum-burgundy-suit-side.jpg'], 'Suits', 'A sophisticated burgundy suit designed for elevated evening occasions with a timeless tailored silhouette.', array['Fine Italian wool', 'Double-breasted style', 'Tone-on-tone buttons', 'Full suit ensemble'], array['38', '40', '42', '44', '46', '48'], 'new_arrivals', array['executive', 'evening'], 30, true, now()),
-  ('sky-blue-textured-blazer', 'Sky Blue Textured Blazer', 795.00, '/thudarum-sky-blue-blazer.jpg', array['/thudarum-sky-blue-detail.jpg', '/thudarum-sky-blue-side.jpg'], 'Blazers', 'A contemporary sky blue blazer with subtle texture, sharp tailoring, and distinctive button details.', array['Textured wool blend', 'Double-breasted cut', 'Gold button details', 'Made in Italy'], array['38', '40', '42', '44', '46', '48'], 'new_arrivals', array['contemporary'], 40, true, now()),
-  ('burgundy-blazer-cream-trousers', 'Burgundy Blazer with Cream Trousers', 985.00, '/thudarum-burgundy-blazer-combo.jpg', array['/thudarum-burgundy-combo-detail.jpg', '/thudarum-burgundy-combo-side.jpg'], 'Separates', 'A striking burgundy blazer combination with cream trousers for a polished statement look.', array['Premium wool construction', 'Double-breasted design', 'Gold-tone buttons', 'Tailored separates'], array['38', '40', '42', '44', '46', '48'], 'best_sellers', array['executive', 'evening'], 10, true, now()),
-  ('navy-velvet-double-breasted-jacket', 'Navy Velvet Double-Breasted Jacket', 1195.00, '/thudarum-navy-velvet-blazer.jpg', array['/thudarum-navy-velvet-detail.jpg', '/thudarum-navy-velvet-side.jpg'], 'Blazers', 'A luxurious navy velvet jacket with elevated texture and refined eveningwear presence.', array['Italian cotton velvet', 'Double-breasted style', 'Silver-tone buttons', 'Evening-ready finish'], array['38', '40', '42', '44', '46', '48'], 'best_sellers', array['evening'], 20, true, now()),
-  ('refined-gray-double-breasted-suit', 'Refined Gray Double-Breasted Suit', 1345.00, '/thudarum-gray-suit-refined.jpg', array['/thudarum-gray-suit-detail.jpg', '/thudarum-gray-suit-side.jpg'], 'Suits', 'A modern gray double-breasted suit with a clean profile and professional finish.', array['Super 120s wool', 'Double-breasted closure', 'Peak lapels', 'Complete suit'], array['38', '40', '42', '44', '46', '48'], 'best_sellers', array['executive', 'contemporary'], 30, true, now()),
-  ('modern-slate-blazer-set', 'Modern Slate Blazer Set', 1095.00, '/thudarum-slate-blazer-set.jpg', array['/thudarum-slate-blazer-detail.jpg', '/thudarum-slate-blazer-side.jpg'], 'Separates', 'A sophisticated slate blazer set that blends timeless tailoring with modern styling.', array['Premium wool blend', 'Double-breasted design', 'Classic buttons', 'Made in England'], array['38', '40', '42', '44', '46', '48'], 'best_sellers', array['contemporary'], 40, true, now()),
+  ('classic-taupe-double-breasted-suit', 'Classic Taupe Double-Breasted Suit', 1289.00, '/fabrica-taupe-suit-hero.jpg', array['/fabrica-taupe-suit-detail.jpg', '/fabrica-taupe-suit-side.jpg'], 'Suits', 'An impeccably tailored double-breasted suit in refined taupe wool with peak lapels and matching trousers.', array['100% Italian wool', 'Double-breasted closure', 'Peak lapels', 'Complete with trousers'], array['38', '40', '42', '44', '46', '48'], 'new_arrivals', array['executive', 'contemporary'], 10, true, now()),
+  ('heritage-green-check-blazer', 'Heritage Green Check Blazer', 895.00, '/fabrica-green-check-blazer.jpg', array['/fabrica-green-check-detail.jpg', '/fabrica-green-check-side.jpg'], 'Blazers', 'A distinguished houndstooth blazer with classic green patterning, refined tailoring, and gold-tone buttons.', array['Premium wool houndstooth', 'Double-breasted design', 'Gold-tone buttons', 'Made in England'], array['38', '40', '42', '44', '46', '48'], 'new_arrivals', array['heritage'], 20, true, now()),
+  ('luxe-burgundy-evening-suit', 'Luxe Burgundy Evening Suit', 1545.00, '/fabrica-burgundy-evening-suit.jpg', array['/fabrica-burgundy-suit-detail.jpg', '/fabrica-burgundy-suit-side.jpg'], 'Suits', 'A sophisticated burgundy suit designed for elevated evening occasions with a timeless tailored silhouette.', array['Fine Italian wool', 'Double-breasted style', 'Tone-on-tone buttons', 'Full suit ensemble'], array['38', '40', '42', '44', '46', '48'], 'new_arrivals', array['executive', 'evening'], 30, true, now()),
+  ('sky-blue-textured-blazer', 'Sky Blue Textured Blazer', 795.00, '/fabrica-sky-blue-blazer.jpg', array['/fabrica-sky-blue-detail.jpg', '/fabrica-sky-blue-side.jpg'], 'Blazers', 'A contemporary sky blue blazer with subtle texture, sharp tailoring, and distinctive button details.', array['Textured wool blend', 'Double-breasted cut', 'Gold button details', 'Made in Italy'], array['38', '40', '42', '44', '46', '48'], 'new_arrivals', array['contemporary'], 40, true, now()),
+  ('burgundy-blazer-cream-trousers', 'Burgundy Blazer with Cream Trousers', 985.00, '/fabrica-burgundy-blazer-combo.jpg', array['/fabrica-burgundy-combo-detail.jpg', '/fabrica-burgundy-combo-side.jpg'], 'Separates', 'A striking burgundy blazer combination with cream trousers for a polished statement look.', array['Premium wool construction', 'Double-breasted design', 'Gold-tone buttons', 'Tailored separates'], array['38', '40', '42', '44', '46', '48'], 'best_sellers', array['executive', 'evening'], 10, true, now()),
+  ('navy-velvet-double-breasted-jacket', 'Navy Velvet Double-Breasted Jacket', 1195.00, '/fabrica-navy-velvet-blazer.jpg', array['/fabrica-navy-velvet-detail.jpg', '/fabrica-navy-velvet-side.jpg'], 'Blazers', 'A luxurious navy velvet jacket with elevated texture and refined eveningwear presence.', array['Italian cotton velvet', 'Double-breasted style', 'Silver-tone buttons', 'Evening-ready finish'], array['38', '40', '42', '44', '46', '48'], 'best_sellers', array['evening'], 20, true, now()),
+  ('refined-gray-double-breasted-suit', 'Refined Gray Double-Breasted Suit', 1345.00, '/fabrica-gray-suit-refined.jpg', array['/fabrica-gray-suit-detail.jpg', '/fabrica-gray-suit-side.jpg'], 'Suits', 'A modern gray double-breasted suit with a clean profile and professional finish.', array['Super 120s wool', 'Double-breasted closure', 'Peak lapels', 'Complete suit'], array['38', '40', '42', '44', '46', '48'], 'best_sellers', array['executive', 'contemporary'], 30, true, now()),
+  ('modern-slate-blazer-set', 'Modern Slate Blazer Set', 1095.00, '/fabrica-slate-blazer-set.jpg', array['/fabrica-slate-blazer-detail.jpg', '/fabrica-slate-blazer-side.jpg'], 'Separates', 'A sophisticated slate blazer set that blends timeless tailoring with modern styling.', array['Premium wool blend', 'Double-breasted design', 'Classic buttons', 'Made in England'], array['38', '40', '42', '44', '46', '48'], 'best_sellers', array['contemporary'], 40, true, now()),
   ('minimalist-white-linen-shirt', 'Minimalist White Linen Shirt', 245.00, '/minimalist-white-linen-shirt-fashion.jpg', array['/ivory-silk-blouse-minimal.jpg'], 'Shirts', 'A clean white linen shirt designed for effortless layering and warm-weather polish.', array['Premium linen', 'Relaxed tailored fit', 'Breathable finish'], array['S', 'M', 'L', 'XL'], 'general', array['contemporary'], 10, true, now()),
   ('camel-trench-coat', 'Camel Trench Coat', 645.00, '/camel-trench-coat-elegant.jpg', array['/minimalist-fashion-studio-elegant-clothing.jpg'], 'Outerwear', 'A refined camel trench coat with a versatile silhouette for smart everyday dressing.', array['Water-resistant cotton blend', 'Belted waist', 'Classic storm flap'], array['S', 'M', 'L', 'XL'], 'general', array['heritage', 'contemporary'], 20, true, now()),
   ('elegant-black-wool-trousers', 'Elegant Black Wool Trousers', 325.00, '/elegant-black-wool-trousers.jpg', array[]::text[], 'Trousers', 'A foundational black wool trouser with a sharp line and versatile formal appeal.', array['Wool blend', 'Pressed front crease', 'Tailored waistband'], array['30', '32', '34', '36', '38'], 'general', array[]::text[], 30, true, now())

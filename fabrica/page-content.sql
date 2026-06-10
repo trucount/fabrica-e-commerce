@@ -11,7 +11,7 @@ values
   (
     'site',
     '{
-      "brandName": "THUDARUM",
+      "brandName": "FABRICA",
       "tickerMessages": [
         "FREE SHIPPING ON ORDERS OVER $200",
         "30-DAY RETURNS",
@@ -46,7 +46,7 @@ values
       "title": "Collections",
       "description": "Explore our curated collections, each telling a unique story of style, craftsmanship, and modern elegance.",
       "featuredTitle": "Crafted for Excellence",
-      "featuredDescription": "Each collection is carefully curated to offer a distinct aesthetic while maintaining the exceptional quality and attention to detail that defines Thudarum. From boardroom to ballroom, we have the perfect piece for every occasion."
+      "featuredDescription": "Each collection is carefully curated to offer a distinct aesthetic while maintaining the exceptional quality and attention to detail that defines Fabrica. From boardroom to ballroom, we have the perfect piece for every occasion."
     }'::jsonb,
     now()
   ),
@@ -56,15 +56,15 @@ values
       "title": "Contact",
       "description": "We are here to help with product questions, styling guidance, and order support.",
       "body": [
-        "Reach out to the Thudarum team for assistance with sizing, fabric details, availability, or order questions.",
+        "Reach out to the Fabrica team for assistance with sizing, fabric details, availability, or order questions.",
         "Our support team will respond as quickly as possible with thoughtful guidance tailored to your needs."
       ],
       "contact": {
-        "instagram": "https://instagram.com/thudarum",
+        "instagram": "https://instagram.com/fabrica",
         "whatsapp": "https://wa.me/910000000000",
-        "facebook": "https://facebook.com/thudarum",
+        "facebook": "https://facebook.com/fabrica",
         "phone": "+91 00000 00000",
-        "email": "support@thudarum.com"
+        "email": "support@fabrica.com"
       }
     }'::jsonb,
     now()
@@ -73,7 +73,7 @@ values
     'page:shipping',
     '{
       "title": "Shipping",
-      "description": "Learn more about how your Thudarum pieces are prepared and delivered.",
+      "description": "Learn more about how your Fabrica pieces are prepared and delivered.",
       "body": [
         "Each order is carefully packed to protect the structure and finish of every garment.",
         "Shipping timelines may vary based on destination, product availability, and carrier service levels."
@@ -85,7 +85,7 @@ values
     'page:returns',
     '{
       "title": "Returns",
-      "description": "We want every Thudarum piece to feel right from the moment it arrives.",
+      "description": "We want every Fabrica piece to feel right from the moment it arrives.",
       "body": [
         "If your order is not suitable, contact support for return guidance before sending items back.",
         "Returned garments should be unworn, unaltered, and in their original condition with packaging and tags intact."
@@ -109,7 +109,7 @@ values
     'page:terms',
     '{
       "title": "Terms",
-      "description": "These terms outline the basic rules for using the Thudarum website and services.",
+      "description": "These terms outline the basic rules for using the Fabrica website and services.",
       "body": [
         "By using this website, you agree to use it responsibly and provide accurate information when placing orders.",
         "Product details, availability, pricing, and policies may be updated as the store evolves."

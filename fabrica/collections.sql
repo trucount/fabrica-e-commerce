@@ -16,7 +16,7 @@ values
     'executive',
     'Executive Collection',
     'Bold, sophisticated pieces for the modern power dresser. Featuring rich textures and commanding colors.',
-    '/thudarum-burgundy-evening-suit.jpg',
+    '/fabrica-burgundy-evening-suit.jpg',
     '12 items',
     10,
     now()
@@ -25,7 +25,7 @@ values
     'heritage',
     'Heritage Collection',
     'Classic tailoring with timeless appeal. Traditional patterns reimagined for contemporary elegance.',
-    '/thudarum-green-check-blazer.jpg',
+    '/fabrica-green-check-blazer.jpg',
     '8 items',
     20,
     now()
@@ -34,7 +34,7 @@ values
     'contemporary',
     'Contemporary Collection',
     'Modern cuts and innovative styling for the forward-thinking gentleman.',
-    '/thudarum-sky-blue-blazer.jpg',
+    '/fabrica-sky-blue-blazer.jpg',
     '10 items',
     30,
     now()
@@ -43,7 +43,7 @@ values
     'evening',
     'Evening Collection',
     'Luxurious velvet and satin pieces designed to make a statement at formal occasions.',
-    '/thudarum-navy-velvet-blazer.jpg',
+    '/fabrica-navy-velvet-blazer.jpg',
     '6 items',
     40,
     now()
