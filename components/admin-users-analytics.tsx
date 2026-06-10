@@ -161,7 +161,7 @@ export function AdminAnalyticsPanel() {
   const [umami, setUmami] = useState<UmamiAnalytics | null>(null)
   const [error, setError] = useState("")
   const [umamiError, setUmamiError] = useState("")
-  const shareUrl = process.env.NEXT_PUBLIC_UMAMI_SHARE_URL
+  const shareUrl = process.env.NEXT_PUBLIC_FABRICA_UMAMI_SHARE_URL
 
   useEffect(() => {
     loadOrders().then(setOrders).catch((analyticsError) => setError(analyticsError instanceof Error ? analyticsError.message : "Commerce analytics could not be loaded."))
@@ -206,7 +206,7 @@ export function AdminAnalyticsPanel() {
         <h2 className="font-serif text-2xl font-semibold">Analytics</h2>
         <p className="text-sm text-muted-foreground">Umami tracking and API reporting are installed, with commerce charts below for order insight.</p>
         {error ? <p className="mt-2 text-sm text-destructive">{error}</p> : null}
-        {umamiError ? <p className="mt-2 text-sm text-destructive">{umamiError} Add UMAMI_API_KEY to enable live Umami API graphs.</p> : null}
+        {umamiError ? <p className="mt-2 text-sm text-destructive">{umamiError} Add FABRICA_UMAMI_API_KEY to enable live Umami API graphs.</p> : null}
       </div>
       <div className="grid gap-4 md:grid-cols-3 lg:grid-cols-6">
         <Metric label="Pageviews" value={String(umami?.stats.pageviews ?? 0)} />
@@ -240,7 +240,7 @@ export function AdminAnalyticsPanel() {
         </ChartCard>
         <div className="rounded-lg border bg-background p-4">
           <h3 className="mb-2 font-serif text-xl font-semibold">Umami dashboard</h3>
-          {shareUrl ? <iframe title="Umami analytics" src={shareUrl} className="h-[260px] w-full rounded-md border" /> : <p className="flex h-[260px] items-center justify-center rounded-md bg-secondary p-6 text-center text-sm text-muted-foreground">Optional: set NEXT_PUBLIC_UMAMI_SHARE_URL to embed your shared Umami dashboard. Live API charts use UMAMI_API_KEY.</p>}
+          {shareUrl ? <iframe title="Umami analytics" src={shareUrl} className="h-[260px] w-full rounded-md border" /> : <p className="flex h-[260px] items-center justify-center rounded-md bg-secondary p-6 text-center text-sm text-muted-foreground">Optional: set NEXT_PUBLIC_FABRICA_UMAMI_SHARE_URL to embed your shared Umami dashboard. Live API charts use FABRICA_UMAMI_API_KEY.</p>}
         </div>
       </div>
     </section>

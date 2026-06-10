@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server"
 
 export async function POST(request: Request) {
-  const keyId = process.env.RAZORPAY_KEY_ID ?? process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID
-  const keySecret = process.env.RAZORPAY_KEY_SECRET
+  const keyId = process.env.FABRICA_RAZORPAY_KEY_ID ?? process.env.NEXT_PUBLIC_FABRICA_RAZORPAY_KEY_ID
+  const keySecret = process.env.FABRICA_RAZORPAY_KEY_SECRET
 
   if (!keyId || !keySecret) {
     return NextResponse.json(

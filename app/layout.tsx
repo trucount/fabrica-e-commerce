@@ -16,7 +16,7 @@ const playfair = Playfair_Display({
   weight: ["400", "500", "600", "700"],
 })
 
-const umamiWebsiteId = process.env.UMAMI_WEBSITE_ID ?? "c20d65b2-a78a-44f3-9d1b-62abfcb63d56"
+const umamiWebsiteId = process.env.FABRICA_UMAMI_WEBSITE_ID ?? "c20d65b2-a78a-44f3-9d1b-62abfcb63d56"
 
 export const metadata: Metadata = {
   applicationName: "ASTERA",

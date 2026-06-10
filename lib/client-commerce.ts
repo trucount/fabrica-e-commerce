@@ -37,7 +37,7 @@ export type Coupon = {
   active: boolean
 }
 
-export type Fabrica_ShippoFromAddress = {
+export type Fabrica_Fabrica_ShippoFromAddress = {
   name: string
   company: string
   street1: string
@@ -51,7 +51,7 @@ export type Fabrica_ShippoFromAddress = {
   isResidential: boolean
 }
 
-export type Fabrica_ShippoParcelDefaults = {
+export type Fabrica_Fabrica_ShippoParcelDefaults = {
   length: number
   width: number
   height: number
@@ -60,16 +60,16 @@ export type Fabrica_ShippoParcelDefaults = {
   massUnit: "lb" | "oz" | "g" | "kg"
 }
 
-export type Fabrica_ShippoLabelFileType = "PNG" | "PNG_2.3x7.5" | "PDF" | "PDF_2.3x7.5" | "PDF_4x6" | "PDF_4x8" | "PDF_A4" | "PDF_A5" | "PDF_A6" | "ZPLII"
+export type Fabrica_Fabrica_ShippoLabelFileType = "PNG" | "PNG_2.3x7.5" | "PDF" | "PDF_2.3x7.5" | "PDF_4x6" | "PDF_4x8" | "PDF_A4" | "PDF_A5" | "PDF_A6" | "ZPLII"
 
 export type OrderPolicies = {
   shippingAmount: number
   freeShippingThreshold: number
   taxRate: number
   automaticShippingEnabled: boolean
-  fabrica_shippoFromAddress: Fabrica_ShippoFromAddress
-  fabrica_shippoParcelDefaults: Fabrica_ShippoParcelDefaults
-  fabrica_shippoLabelFileType: Fabrica_ShippoLabelFileType
+  fabrica_fabrica_shippoFromAddress: Fabrica_Fabrica_ShippoFromAddress
+  fabrica_fabrica_shippoParcelDefaults: Fabrica_Fabrica_ShippoParcelDefaults
+  fabrica_fabrica_shippoLabelFileType: Fabrica_Fabrica_ShippoLabelFileType
   coupons: Coupon[]
 }
 
@@ -124,7 +124,7 @@ export const emptyPolicies: OrderPolicies = {
   freeShippingThreshold: 0,
   taxRate: 0,
   automaticShippingEnabled: false,
-  fabrica_shippoFromAddress: {
+  fabrica_fabrica_shippoFromAddress: {
     name: "",
     company: "",
     street1: "",
@@ -137,7 +137,7 @@ export const emptyPolicies: OrderPolicies = {
     email: "",
     isResidential: false,
   },
-  fabrica_shippoParcelDefaults: {
+  fabrica_fabrica_shippoParcelDefaults: {
     length: 10,
     width: 10,
     height: 4,
@@ -145,7 +145,7 @@ export const emptyPolicies: OrderPolicies = {
     distanceUnit: "in",
     massUnit: "lb",
   },
-  fabrica_shippoLabelFileType: "PDF_4x6",
+  fabrica_fabrica_shippoLabelFileType: "PDF_4x6",
   coupons: [],
 }
 

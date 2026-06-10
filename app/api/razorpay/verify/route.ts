@@ -2,7 +2,7 @@ import crypto from "node:crypto"
 import { NextResponse } from "next/server"
 
 export async function POST(request: Request) {
-  const keySecret = process.env.RAZORPAY_KEY_SECRET
+  const keySecret = process.env.FABRICA_RAZORPAY_KEY_SECRET
 
   if (!keySecret) {
     return NextResponse.json({ error: "Razorpay secret is not configured." }, { status: 500 })

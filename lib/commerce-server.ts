@@ -1,5 +1,5 @@
 import type { CartItem } from "@/components/cart-provider"
-import { emptyPolicies, type CommerceUser, type Coupon, type CustomerOrder, type OrderPolicies, type OrderStatus, type SavedAddress, type ShippingLabel, type ShippingRateOption, type Fabrica_ShippoLabelFileType } from "@/lib/client-commerce"
+import { emptyPolicies, type CommerceUser, type Coupon, type CustomerOrder, type OrderPolicies, type OrderStatus, type SavedAddress, type ShippingLabel, type ShippingRateOption, type Fabrica_Fabrica_ShippoLabelFileType } from "@/lib/client-commerce"
 
 export type FabricaSocialProvider = "clerk" | "google" | "github"
 
@@ -62,9 +62,9 @@ function requireBoolean(value: unknown, fallback = false): boolean {
   return fallback
 }
 
-function validFabrica_ShippoLabelFileType(value: unknown): Fabrica_ShippoLabelFileType {
-  const allowed: Fabrica_ShippoLabelFileType[] = ["PNG", "PNG_2.3x7.5", "PDF", "PDF_2.3x7.5", "PDF_4x6", "PDF_4x8", "PDF_A4", "PDF_A5", "PDF_A6", "ZPLII"]
-  return allowed.includes(value as Fabrica_ShippoLabelFileType) ? value as Fabrica_ShippoLabelFileType : emptyPolicies.fabrica_shippoLabelFileType
+function validFabrica_Fabrica_ShippoLabelFileType(value: unknown): Fabrica_Fabrica_ShippoLabelFileType {
+  const allowed: Fabrica_Fabrica_ShippoLabelFileType[] = ["PNG", "PNG_2.3x7.5", "PDF", "PDF_2.3x7.5", "PDF_4x6", "PDF_4x8", "PDF_A4", "PDF_A5", "PDF_A6", "ZPLII"]
+  return allowed.includes(value as Fabrica_Fabrica_ShippoLabelFileType) ? value as Fabrica_Fabrica_ShippoLabelFileType : emptyPolicies.fabrica_fabrica_shippoLabelFileType
 }
 
 
@@ -179,9 +179,9 @@ function mapOrder(row: Record<string, unknown>): CustomerOrder {
 }
 
 
-function getFabrica_ShippoToken() {
+function getFabrica_Fabrica_ShippoToken() {
   const token = process.env.FABRICA_SHIPPO_API_KEY ?? process.env.FABRICA_SHIPPO_TOKEN
-  if (!token) throw new Error("Fabrica_Shippo is not configured. Add FABRICA_SHIPPO_API_KEY to your environment.")
+  if (!token) throw new Error("Fabrica_Fabrica_Shippo is not configured. Add FABRICA_SHIPPO_API_KEY to your environment.")
   return token
 }
 
@@ -191,8 +191,8 @@ function countryCode(country: string) {
   return countries[normalized] ?? country.trim().toUpperCase()
 }
 
-function fabrica_shippoFromAddress(policies: OrderPolicies) {
-  const from = policies.fabrica_shippoFromAddress
+function fabrica_fabrica_shippoFromAddress(policies: OrderPolicies) {
+  const from = policies.fabrica_fabrica_shippoFromAddress
   const missing = [
     ["sender name", from.name],
     ["sender street", from.street1],
@@ -207,7 +207,7 @@ function fabrica_shippoFromAddress(policies: OrderPolicies) {
     .map(([label]) => label)
 
   if (missing.length) {
-    throw new Error(`Fabrica_Shippo sender address is incomplete. Update Admin > Policies with ${missing.join(", ")}.`)
+    throw new Error(`Fabrica_Fabrica_Shippo sender address is incomplete. Update Admin > Policies with ${missing.join(", ")}.`)
   }
 
   return {
@@ -225,7 +225,7 @@ function fabrica_shippoFromAddress(policies: OrderPolicies) {
   }
 }
 
-function addressToFabrica_Shippo(address: SavedAddress, email?: string) {
+function addressToFabrica_Fabrica_Shippo(address: SavedAddress, email?: string) {
   return {
     name: `${address.firstName} ${address.lastName}`.trim(),
     street1: address.address,
@@ -240,7 +240,7 @@ function addressToFabrica_Shippo(address: SavedAddress, email?: string) {
 }
 
 function defaultParcel(policies: OrderPolicies, items: CartItem[]) {
-  const parcel = policies.fabrica_shippoParcelDefaults
+  const parcel = policies.fabrica_fabrica_shippoParcelDefaults
   const quantity = Math.max(1, items.reduce((sum, item) => sum + item.quantity, 0))
 
   return {
@@ -253,11 +253,11 @@ function defaultParcel(policies: OrderPolicies, items: CartItem[]) {
   }
 }
 
-async function fabrica_shippoFetch<T>(path: string, init: RequestInit) {
-  const response = await fetch(`https://api.gofabrica_shippo.com/${path.replace(/^\//, "")}`, {
+async function fabrica_fabrica_shippoFetch<T>(path: string, init: RequestInit) {
+  const response = await fetch(`https://api.gofabrica_fabrica_shippo.com/${path.replace(/^\//, "")}`, {
     ...init,
     headers: {
-      Authorization: `Fabrica_ShippoToken ${getFabrica_ShippoToken()}`,
+      Authorization: `Fabrica_Fabrica_ShippoToken ${getFabrica_Fabrica_ShippoToken()}`,
       "Content-Type": "application/json",
       "SHIPPO-API-VERSION": "2018-02-08",
       ...init.headers,
@@ -267,7 +267,7 @@ async function fabrica_shippoFetch<T>(path: string, init: RequestInit) {
 
   if (!response.ok) {
     const body = await response.text()
-    throw new Error(body || "Fabrica_Shippo request failed.")
+    throw new Error(body || "Fabrica_Fabrica_Shippo request failed.")
   }
 
   return response.json() as Promise<T>
@@ -281,17 +281,17 @@ function defaultShippingRate(policies: OrderPolicies, reason?: string): Shipping
     serviceLevel: "Store-arranged delivery",
     amount: Math.max(0, policies.shippingAmount),
     currency: "INR",
-    durationTerms: reason || "Fabrica_Shippo did not return carrier rates for this address, so the store default shipping charge will be used.",
+    durationTerms: reason || "Fabrica_Fabrica_Shippo did not return carrier rates for this address, so the store default shipping charge will be used.",
     fallback: true,
   }
 }
 
 function shouldUseFallbackRate(error: Error) {
   const message = error.message.toLowerCase()
-  return !message.includes("fabrica_shippo is not configured") && !message.includes("sender address is incomplete")
+  return !message.includes("fabrica_fabrica_shippo is not configured") && !message.includes("sender address is incomplete")
 }
 
-function mapFabrica_ShippoRate(rate: Record<string, unknown>): ShippingRateOption {
+function mapFabrica_Fabrica_ShippoRate(rate: Record<string, unknown>): ShippingRateOption {
   const servicelevel = isRecord(rate.servicelevel) ? rate.servicelevel : {}
   return {
     id: requireString(rate.object_id),
@@ -304,38 +304,38 @@ function mapFabrica_ShippoRate(rate: Record<string, unknown>): ShippingRateOptio
   }
 }
 
-export async function getFabrica_ShippoShippingRates(address: SavedAddress, items: CartItem[], userEmail?: string) {
+export async function getFabrica_Fabrica_ShippoShippingRates(address: SavedAddress, items: CartItem[], userEmail?: string) {
   const policies = await getCommercePolicies()
   if (!policies.automaticShippingEnabled) return []
 
   try {
-    const shipment = await fabrica_shippoFetch<{ rates?: unknown[]; messages?: unknown[] }>("shipments/", {
+    const shipment = await fabrica_fabrica_shippoFetch<{ rates?: unknown[]; messages?: unknown[] }>("shipments/", {
       method: "POST",
       body: JSON.stringify({
-        address_from: fabrica_shippoFromAddress(policies),
-        address_to: addressToFabrica_Shippo(address, userEmail),
+        address_from: fabrica_fabrica_shippoFromAddress(policies),
+        address_to: addressToFabrica_Fabrica_Shippo(address, userEmail),
         parcels: [defaultParcel(policies, items)],
         async: false,
       }),
     })
 
-    const rates = Array.isArray(shipment.rates) ? shipment.rates.filter(isRecord).map(mapFabrica_ShippoRate) : []
+    const rates = Array.isArray(shipment.rates) ? shipment.rates.filter(isRecord).map(mapFabrica_Fabrica_ShippoRate) : []
     if (rates.length) return rates.sort((a, b) => a.amount - b.amount)
 
     return [defaultShippingRate(policies)]
   } catch (error) {
     if (error instanceof Error && shouldUseFallbackRate(error)) {
-      return [defaultShippingRate(policies, "Fabrica_Shippo could not quote carrier rates for this address, so the store default shipping charge will be used.")]
+      return [defaultShippingRate(policies, "Fabrica_Fabrica_Shippo could not quote carrier rates for this address, so the store default shipping charge will be used.")]
     }
 
     throw error
   }
 }
 
-async function createFabrica_ShippoTransaction(rateId: string, policies: OrderPolicies): Promise<ShippingLabel> {
-  const transaction = await fabrica_shippoFetch<Record<string, unknown>>("transactions", {
+async function createFabrica_Fabrica_ShippoTransaction(rateId: string, policies: OrderPolicies): Promise<ShippingLabel> {
+  const transaction = await fabrica_fabrica_shippoFetch<Record<string, unknown>>("transactions", {
     method: "POST",
-    body: JSON.stringify({ rate: rateId, async: false, label_file_type: policies.fabrica_shippoLabelFileType }),
+    body: JSON.stringify({ rate: rateId, async: false, label_file_type: policies.fabrica_fabrica_shippoLabelFileType }),
   })
 
   const messages = Array.isArray(transaction.messages)
@@ -343,7 +343,7 @@ async function createFabrica_ShippoTransaction(rateId: string, policies: OrderPo
     : undefined
 
   if (requireString(transaction.object_state) === "INVALID") {
-    throw new Error(messages?.join(" ") || "Fabrica_Shippo could not create the shipping label.")
+    throw new Error(messages?.join(" ") || "Fabrica_Fabrica_Shippo could not create the shipping label.")
   }
 
   return {
@@ -384,28 +384,28 @@ export async function getCommercePolicies(): Promise<OrderPolicies> {
     freeShippingThreshold: numberValue(policy.free_shipping_threshold, 200),
     taxRate: numberValue(policy.tax_rate, 8),
     automaticShippingEnabled: requireBoolean(policy.automatic_shipping_enabled, false),
-    fabrica_shippoFromAddress: {
-      name: requireString(policy.fabrica_shippo_from_name, emptyPolicies.fabrica_shippoFromAddress.name),
-      company: requireString(policy.fabrica_shippo_from_company, emptyPolicies.fabrica_shippoFromAddress.company),
-      street1: requireString(policy.fabrica_shippo_from_street1, emptyPolicies.fabrica_shippoFromAddress.street1),
-      street2: requireString(policy.fabrica_shippo_from_street2, emptyPolicies.fabrica_shippoFromAddress.street2),
-      city: requireString(policy.fabrica_shippo_from_city, emptyPolicies.fabrica_shippoFromAddress.city),
-      state: requireString(policy.fabrica_shippo_from_state, emptyPolicies.fabrica_shippoFromAddress.state),
-      zip: requireString(policy.fabrica_shippo_from_zip, emptyPolicies.fabrica_shippoFromAddress.zip),
-      country: requireString(policy.fabrica_shippo_from_country, emptyPolicies.fabrica_shippoFromAddress.country),
-      phone: requireString(policy.fabrica_shippo_from_phone, emptyPolicies.fabrica_shippoFromAddress.phone),
-      email: requireString(policy.fabrica_shippo_from_email, emptyPolicies.fabrica_shippoFromAddress.email),
-      isResidential: requireBoolean(policy.fabrica_shippo_from_is_residential, emptyPolicies.fabrica_shippoFromAddress.isResidential),
+    fabrica_fabrica_shippoFromAddress: {
+      name: requireString(policy.fabrica_fabrica_shippo_from_name, emptyPolicies.fabrica_fabrica_shippoFromAddress.name),
+      company: requireString(policy.fabrica_fabrica_shippo_from_company, emptyPolicies.fabrica_fabrica_shippoFromAddress.company),
+      street1: requireString(policy.fabrica_fabrica_shippo_from_street1, emptyPolicies.fabrica_fabrica_shippoFromAddress.street1),
+      street2: requireString(policy.fabrica_fabrica_shippo_from_street2, emptyPolicies.fabrica_fabrica_shippoFromAddress.street2),
+      city: requireString(policy.fabrica_fabrica_shippo_from_city, emptyPolicies.fabrica_fabrica_shippoFromAddress.city),
+      state: requireString(policy.fabrica_fabrica_shippo_from_state, emptyPolicies.fabrica_fabrica_shippoFromAddress.state),
+      zip: requireString(policy.fabrica_fabrica_shippo_from_zip, emptyPolicies.fabrica_fabrica_shippoFromAddress.zip),
+      country: requireString(policy.fabrica_fabrica_shippo_from_country, emptyPolicies.fabrica_fabrica_shippoFromAddress.country),
+      phone: requireString(policy.fabrica_fabrica_shippo_from_phone, emptyPolicies.fabrica_fabrica_shippoFromAddress.phone),
+      email: requireString(policy.fabrica_fabrica_shippo_from_email, emptyPolicies.fabrica_fabrica_shippoFromAddress.email),
+      isResidential: requireBoolean(policy.fabrica_fabrica_shippo_from_is_residential, emptyPolicies.fabrica_fabrica_shippoFromAddress.isResidential),
     },
-    fabrica_shippoParcelDefaults: {
-      length: numberValue(policy.fabrica_shippo_parcel_length, emptyPolicies.fabrica_shippoParcelDefaults.length),
-      width: numberValue(policy.fabrica_shippo_parcel_width, emptyPolicies.fabrica_shippoParcelDefaults.width),
-      height: numberValue(policy.fabrica_shippo_parcel_height, emptyPolicies.fabrica_shippoParcelDefaults.height),
-      weight: numberValue(policy.fabrica_shippo_parcel_weight, emptyPolicies.fabrica_shippoParcelDefaults.weight),
-      distanceUnit: requireString(policy.fabrica_shippo_parcel_distance_unit, emptyPolicies.fabrica_shippoParcelDefaults.distanceUnit) === "cm" ? "cm" : "in",
-      massUnit: ["lb", "oz", "g", "kg"].includes(requireString(policy.fabrica_shippo_parcel_mass_unit)) ? requireString(policy.fabrica_shippo_parcel_mass_unit) as "lb" | "oz" | "g" | "kg" : emptyPolicies.fabrica_shippoParcelDefaults.massUnit,
+    fabrica_fabrica_shippoParcelDefaults: {
+      length: numberValue(policy.fabrica_fabrica_shippo_parcel_length, emptyPolicies.fabrica_fabrica_shippoParcelDefaults.length),
+      width: numberValue(policy.fabrica_fabrica_shippo_parcel_width, emptyPolicies.fabrica_fabrica_shippoParcelDefaults.width),
+      height: numberValue(policy.fabrica_fabrica_shippo_parcel_height, emptyPolicies.fabrica_fabrica_shippoParcelDefaults.height),
+      weight: numberValue(policy.fabrica_fabrica_shippo_parcel_weight, emptyPolicies.fabrica_fabrica_shippoParcelDefaults.weight),
+      distanceUnit: requireString(policy.fabrica_fabrica_shippo_parcel_distance_unit, emptyPolicies.fabrica_fabrica_shippoParcelDefaults.distanceUnit) === "cm" ? "cm" : "in",
+      massUnit: ["lb", "oz", "g", "kg"].includes(requireString(policy.fabrica_fabrica_shippo_parcel_mass_unit)) ? requireString(policy.fabrica_fabrica_shippo_parcel_mass_unit) as "lb" | "oz" | "g" | "kg" : emptyPolicies.fabrica_fabrica_shippoParcelDefaults.massUnit,
     },
-    fabrica_shippoLabelFileType: validFabrica_ShippoLabelFileType(policy.fabrica_shippo_label_file_type),
+    fabrica_fabrica_shippoLabelFileType: validFabrica_Fabrica_ShippoLabelFileType(policy.fabrica_fabrica_shippo_label_file_type),
     coupons: couponRows.map(mapCoupon),
   }
 }
@@ -420,24 +420,24 @@ export async function saveCommercePolicies(policies: OrderPolicies) {
       free_shipping_threshold: policies.freeShippingThreshold,
       tax_rate: policies.taxRate,
       automatic_shipping_enabled: policies.automaticShippingEnabled,
-      fabrica_shippo_from_name: policies.fabrica_shippoFromAddress.name,
-      fabrica_shippo_from_company: policies.fabrica_shippoFromAddress.company,
-      fabrica_shippo_from_street1: policies.fabrica_shippoFromAddress.street1,
-      fabrica_shippo_from_street2: policies.fabrica_shippoFromAddress.street2,
-      fabrica_shippo_from_city: policies.fabrica_shippoFromAddress.city,
-      fabrica_shippo_from_state: policies.fabrica_shippoFromAddress.state,
-      fabrica_shippo_from_zip: policies.fabrica_shippoFromAddress.zip,
-      fabrica_shippo_from_country: policies.fabrica_shippoFromAddress.country,
-      fabrica_shippo_from_phone: policies.fabrica_shippoFromAddress.phone,
-      fabrica_shippo_from_email: policies.fabrica_shippoFromAddress.email,
-      fabrica_shippo_from_is_residential: policies.fabrica_shippoFromAddress.isResidential,
-      fabrica_shippo_parcel_length: policies.fabrica_shippoParcelDefaults.length,
-      fabrica_shippo_parcel_width: policies.fabrica_shippoParcelDefaults.width,
-      fabrica_shippo_parcel_height: policies.fabrica_shippoParcelDefaults.height,
-      fabrica_shippo_parcel_weight: policies.fabrica_shippoParcelDefaults.weight,
-      fabrica_shippo_parcel_distance_unit: policies.fabrica_shippoParcelDefaults.distanceUnit,
-      fabrica_shippo_parcel_mass_unit: policies.fabrica_shippoParcelDefaults.massUnit,
-      fabrica_shippo_label_file_type: policies.fabrica_shippoLabelFileType,
+      fabrica_fabrica_shippo_from_name: policies.fabrica_fabrica_shippoFromAddress.name,
+      fabrica_fabrica_shippo_from_company: policies.fabrica_fabrica_shippoFromAddress.company,
+      fabrica_fabrica_shippo_from_street1: policies.fabrica_fabrica_shippoFromAddress.street1,
+      fabrica_fabrica_shippo_from_street2: policies.fabrica_fabrica_shippoFromAddress.street2,
+      fabrica_fabrica_shippo_from_city: policies.fabrica_fabrica_shippoFromAddress.city,
+      fabrica_fabrica_shippo_from_state: policies.fabrica_fabrica_shippoFromAddress.state,
+      fabrica_fabrica_shippo_from_zip: policies.fabrica_fabrica_shippoFromAddress.zip,
+      fabrica_fabrica_shippo_from_country: policies.fabrica_fabrica_shippoFromAddress.country,
+      fabrica_fabrica_shippo_from_phone: policies.fabrica_fabrica_shippoFromAddress.phone,
+      fabrica_fabrica_shippo_from_email: policies.fabrica_fabrica_shippoFromAddress.email,
+      fabrica_fabrica_shippo_from_is_residential: policies.fabrica_fabrica_shippoFromAddress.isResidential,
+      fabrica_fabrica_shippo_parcel_length: policies.fabrica_fabrica_shippoParcelDefaults.length,
+      fabrica_fabrica_shippo_parcel_width: policies.fabrica_fabrica_shippoParcelDefaults.width,
+      fabrica_fabrica_shippo_parcel_height: policies.fabrica_fabrica_shippoParcelDefaults.height,
+      fabrica_fabrica_shippo_parcel_weight: policies.fabrica_fabrica_shippoParcelDefaults.weight,
+      fabrica_fabrica_shippo_parcel_distance_unit: policies.fabrica_fabrica_shippoParcelDefaults.distanceUnit,
+      fabrica_fabrica_shippo_parcel_mass_unit: policies.fabrica_fabrica_shippoParcelDefaults.massUnit,
+      fabrica_fabrica_shippo_label_file_type: policies.fabrica_fabrica_shippoLabelFileType,
       updated_at: new Date().toISOString(),
     }),
   })
@@ -508,7 +508,7 @@ export async function createCommerceOrder(order: CustomerOrder, userId?: string)
   const [resolvedUserId, resolvedCouponCode, shippingLabel] = await Promise.all([
     resolveOrderUserId(order.userEmail, userId),
     resolveOrderCouponCode(order.totals.coupon?.code),
-    policies.automaticShippingEnabled && order.paymentVerified && order.totals.shippingOption && !order.totals.shippingOption.fallback ? createFabrica_ShippoTransaction(order.totals.shippingOption.id, policies) : Promise.resolve(undefined),
+    policies.automaticShippingEnabled && order.paymentVerified && order.totals.shippingOption && !order.totals.shippingOption.fallback ? createFabrica_Fabrica_ShippoTransaction(order.totals.shippingOption.id, policies) : Promise.resolve(undefined),
   ])
 
   await rest("orders", {

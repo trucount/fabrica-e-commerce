@@ -2,8 +2,8 @@ import { cookies } from "next/headers"
 import { NextResponse } from "next/server"
 import { ADMIN_SESSION_COOKIE } from "@/app/admin/constants"
 
-const DEFAULT_UMAMI_WEBSITE_ID = "c20d65b2-a78a-44f3-9d1b-62abfcb63d56"
-const DEFAULT_UMAMI_ENDPOINT = "https://api.umami.is/v1"
+const DEFAULT_FABRICA_UMAMI_WEBSITE_ID = "c20d65b2-a78a-44f3-9d1b-62abfcb63d56"
+const DEFAULT_FABRICA_UMAMI_ENDPOINT = "https://api.umami.is/v1"
 
 type UmamiPoint = {
   x: string
@@ -36,12 +36,12 @@ async function requireAdminApiAccess() {
 }
 
 function getUmamiConfig() {
-  const apiKey = process.env.UMAMI_API_KEY
-  const endpoint = (process.env.UMAMI_API_CLIENT_ENDPOINT ?? DEFAULT_UMAMI_ENDPOINT).replace(/\/$/, "")
-  const websiteId = process.env.UMAMI_WEBSITE_ID ?? DEFAULT_UMAMI_WEBSITE_ID
+  const apiKey = process.env.FABRICA_UMAMI_API_KEY
+  const endpoint = (process.env.FABRICA_UMAMI_API_CLIENT_ENDPOINT ?? DEFAULT_FABRICA_UMAMI_ENDPOINT).replace(/\/$/, "")
+  const websiteId = process.env.FABRICA_UMAMI_WEBSITE_ID ?? DEFAULT_FABRICA_UMAMI_WEBSITE_ID
 
   if (!apiKey) {
-    throw new Error("UMAMI_API_KEY is not configured.")
+    throw new Error("FABRICA_UMAMI_API_KEY is not configured.")
   }
 
   return { apiKey, endpoint, websiteId }
